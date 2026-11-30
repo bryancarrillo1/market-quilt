@@ -22,9 +22,8 @@ test("Explore → Costco brief → save → notes survive an immediate reload �
     await expect(section).toBeVisible();
     await expect(section.locator(".category__description")).not.toBeEmpty();
   }
-  // Costco is the ready brief; the other five are labelled as in progress.
-  await expect(page.locator('[data-ticker="COST"]').getByText("Brief in progress")).toHaveCount(0);
-  await expect(page.getByTestId("company-card").filter({ hasText: "Brief in progress" })).toHaveCount(5);
+  // All six briefs are complete: none is labelled as in progress.
+  await expect(page.getByTestId("company-card").filter({ hasText: "Brief in progress" })).toHaveCount(0);
 
   // 2. Search is case-insensitive; zero results offer a reset.
   const search = page.getByLabel("Search by company name or ticker");

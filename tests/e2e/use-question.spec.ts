@@ -86,6 +86,30 @@ test.describe("Use this question", () => {
     await expectNoRepeatJump(page, "My own question");
   });
 
+  test("works the same on another brief (Visa)", async ({ page }) => {
+    const visaQuestion =
+      "Are the incentives Visa pays banks and other clients growing faster than the revenue they help bring in?";
+    await seed(page, [{ ticker: "COST", savedAt: "2026-11-01T00:00:00.000Z", why: "I shop there", check: "Mine" }]);
+    await page.goto("/company/V");
+    await page.getByRole("button", { name: /Use this question/ }).first().click();
+    await expect(page).toHaveURL(/\/shortlist$/);
+
+    const visaItem = page.locator('[data-testid="shortlist-item"][data-ticker="V"]');
+    const check = visaItem.getByLabel("What do I still need to check?");
+    await expect(page.getByTestId("shortlist-item")).toHaveCount(2);
+    await expect(check).toBeFocused();
+    await expect(check).toHaveValue(visaQuestion);
+    await expect(page.getByTestId("handoff-status")).toContainText("Added the question from the Visa brief");
+
+    // Costco's notes are untouched, and the Visa note survives a reload without jumping again.
+    const stored = await storedItems(page);
+    expect(stored.find((i: { ticker: string }) => i.ticker === "COST")).toMatchObject({ why: "I shop there", check: "Mine" });
+    await page.reload();
+    await expect(check).toHaveValue(visaQuestion);
+    await expect(page.getByTestId("handoff-status")).toHaveCount(0);
+    await expect(check).not.toBeFocused();
+  });
+
   test("same tab: the confirmation clears after leaving, and a fresh use shows it again", async ({ page }) => {
     const nav = page.getByRole("navigation", { name: "Main" });
     const check = page.getByLabel("What do I still need to check?");

@@ -75,6 +75,7 @@ export const costco: Company = {
     value: "7.3%",
     units: "Percent change in sales dollars from the same four weeks a year earlier",
     period: "Retail month of October: the four weeks ended November 1, 2026",
+    contextLabel: "Before adjustments",
     context:
       "Without those adjustments, Total Company comparable sales rose 11.1% over the same four weeks.",
     whyItMatters:

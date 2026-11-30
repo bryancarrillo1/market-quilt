@@ -136,7 +136,7 @@ export default async function BriefPage({ params }: PageProps<"/company/[ticker]
                 </div>
                 {metric.context && (
                   <div>
-                    <dt>Before adjustments</dt>
+                    <dt>{metric.contextLabel ?? "Context"}</dt>
                     <dd>{metric.context}</dd>
                   </div>
                 )}

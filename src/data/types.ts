@@ -63,6 +63,8 @@ export interface Metric {
   period: string;
   /** Optional extra figure from the same source that puts the value in context. */
   context?: string;
+  /** Label for `context` in the details list, e.g. "Before adjustments". Defaults to "Context". */
+  contextLabel?: string;
   whyItMatters: string;
   source: Source;
 }
