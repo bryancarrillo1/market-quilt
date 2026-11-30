@@ -29,6 +29,13 @@ describe("editorial data", () => {
     }
   });
 
+  it("gives every company a unique 10-digit SEC CIK", () => {
+    for (const company of companies) {
+      expect(company.cik, company.ticker).toMatch(/^\d{10}$/);
+    }
+    expect(new Set(companies.map((c) => c.cik)).size).toBe(companies.length);
+  });
+
   it("gives every company a card description and a known category", () => {
     const ids = new Set(categories.map((c) => c.id));
     for (const company of companies) {

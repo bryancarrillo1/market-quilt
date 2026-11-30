@@ -93,6 +93,8 @@ export interface NextQuestion {
 export interface Company {
   ticker: string;
   name: string;
+  /** SEC Central Index Key, zero-padded to 10 digits. Stable even if the ticker changes. */
+  cik: string;
   category: CategoryId;
   /** One-sentence business description shown on Explore. */
   oneLiner: string;
