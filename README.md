@@ -58,6 +58,10 @@ The shortlist lives only in your browser's `localStorage`, under the key `stock-
 
 Every change is written as you make it. To clear the shortlist, remove that key in your browser's dev tools (Application → Local Storage), or clear the site's data.
 
+Several tabs can be open at once. Every change re-reads the stored shortlist first and applies only that change, so editing a note in one tab never erases what another tab saved. Open tabs also update when another tab changes the shortlist.
+
+Saved entries are never deleted because a company is missing from the current catalog. They stay in storage, hidden, and reappear if the company comes back.
+
 If the stored data is unreadable, the app resets it and shows a notice. If the browser blocks storage, the shortlist is kept in memory for the tab and a notice explains that it won't survive a reload.
 
 ## Content gaps

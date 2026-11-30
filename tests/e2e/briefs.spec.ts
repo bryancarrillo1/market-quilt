@@ -23,9 +23,11 @@ for (const { ticker, name } of BRIEFS) {
     for (const section of SECTIONS) {
       const region = page.getByRole("region", { name: section });
       await expect(region, section).toBeVisible();
-      const sourceLink = region.locator(".source a");
-      await expect(sourceLink, `${section} source link`).toHaveCount(1);
-      await expect(sourceLink, `${section} source link`).toHaveAttribute("href", /^https:\/\//);
+      const sourceLinks = region.locator(".source a");
+      expect(await sourceLinks.count(), `${section} source links`).toBeGreaterThanOrEqual(1);
+      for (const href of await sourceLinks.evaluateAll((links) => links.map((a) => a.getAttribute("href")))) {
+        expect(href, `${section} source link`).toMatch(/^https:\/\//);
+      }
     }
 
     await expect(page.getByTestId("metric-headline")).not.toBeEmpty();

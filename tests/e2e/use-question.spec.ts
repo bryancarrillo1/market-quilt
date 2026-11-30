@@ -88,7 +88,7 @@ test.describe("Use this question", () => {
 
   test("works the same on another brief (Visa)", async ({ page }) => {
     const visaQuestion =
-      "Are the incentives Visa pays banks and other clients growing faster than the revenue they help bring in?";
+      "Are the incentives Visa pays banks and other clients taking a growing share of its revenue before incentives?";
     await seed(page, [{ ticker: "COST", savedAt: "2026-11-01T00:00:00.000Z", why: "I shop there", check: "Mine" }]);
     await page.goto("/company/V");
     await page.getByRole("button", { name: /Use this question/ }).first().click();

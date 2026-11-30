@@ -83,8 +83,9 @@ export const apple: Company = {
     whatHappened:
       "For the quarter ended September 26, 2026, revenue rose 12% to $114.5 billion and diluted earnings per share rose 14% to $2.10. Services revenue reached an all-time high of $31.6 billion, and full-year revenue was a record $479 billion.",
     whyInvestigate:
-      "Apple says the quarter's 47.9% gross margin included about 1 percentage point from tariff refunds, and earnings per share included $0.05 from them. Its annual report also says memory and storage costs are rising and expects that to intensify, so check how margins look without the refunds.",
+      "Apple says the quarter's 47.9% gross margin included about 1 percentage point from tariff refunds, and earnings per share included $0.05 from them. Its annual report, filed the next day, says memory and storage costs are rising and expects that to intensify, so check how margins look without the refunds.",
     source: appleQ4FY2026,
+    additionalSources: [{ ...apple10K, location: "Item 7. MD&A, Macroeconomic Conditions" }],
   },
   risk: {
     status: "verified",
@@ -97,9 +98,9 @@ export const apple: Company = {
   nextQuestion: {
     status: "verified",
     question:
-      "Is Services gross margin holding up as courts and regulators limit the commissions Apple can charge on the App Store?",
+      "How is Services gross margin changing while courts and regulators limit App Store commissions, and what else could be moving it?",
     howToStart:
-      "Apple's annual report gives Services gross margin percentage: 73.9% in fiscal 2024, 75.4% in 2025 and 76.2% in 2026. Each quarterly earnings release lists Services net sales and Services cost of sales, so you can work out the same percentage every quarter. Read Item 3, Legal Proceedings, in each annual and quarterly report for updates on the Epic Games case and the EU Digital Markets Act investigations.",
+      "Apple's annual report gives Services gross margin percentage: 73.9% in fiscal 2024, 75.4% in 2025 and 76.2% in 2026. Each quarterly earnings release lists Services net sales and Services cost of sales, so you can work out the same percentage every quarter. That figure covers all services together, and Apple doesn't report App Store revenue or margin separately, so it can't isolate the effect of commission limits; Apple attributes 2026's change to a different mix of services, partially offset by higher costs. Read Item 3, Legal Proceedings, in each annual and quarterly report for the Epic Games case and the EU Digital Markets Act investigations.",
     conceptQuestion: {
       question:
         "How much of Apple's growth in earnings per share comes from buying back its own shares rather than from higher net income?",

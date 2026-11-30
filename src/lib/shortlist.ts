@@ -7,6 +7,15 @@
  * Every read and write is wrapped so that blocked storage, a full quota or
  * hand-edited data never breaks the app. When storage can't be used, the
  * shortlist lives in memory for the session and a notice explains why.
+ *
+ * Several tabs can share one shortlist. Every change re-reads storage first
+ * and applies only that change (read-modify-write), so a tab that loaded
+ * earlier never overwrites another tab's notes. Open tabs also pick up
+ * changes from other tabs through the browser's `storage` event.
+ *
+ * Saved entries are never dropped because a ticker is missing from the
+ * current catalog: they stay in storage, hidden, and reappear if the
+ * company comes back.
  */
 
 export const STORAGE_KEY = "stock-research:shortlist:v1";
@@ -63,12 +72,16 @@ export interface ParseResult {
   invalid: boolean;
 }
 
+/** Tickers as stored: uppercase letters, digits, "." or "-" (e.g. BRK.B), up to 12 characters. */
+const TICKER_PATTERN = /^[A-Z0-9][A-Z0-9.-]{0,11}$/;
+
 /**
- * Parses stored shortlist data. Unknown tickers and malformed entries are
- * dropped, duplicates are collapsed to the first entry, and anything that
- * isn't the expected shape resets to an empty list.
+ * Parses stored shortlist data. Malformed entries are dropped, duplicates are
+ * collapsed to the first entry, and anything that isn't the expected shape
+ * resets to an empty list. Entries for tickers outside the current catalog
+ * are kept: filtering for display happens in the store, never in storage.
  */
-export function parseShortlist(raw: string | null, knownTickers: ReadonlySet<string>): ParseResult {
+export function parseShortlist(raw: string | null): ParseResult {
   if (raw === null || raw === "") return { items: [], invalid: false };
 
   let data: unknown;
@@ -91,8 +104,8 @@ export function parseShortlist(raw: string | null, knownTickers: ReadonlySet<str
       invalid = true;
       continue;
     }
-    const ticker = entry.ticker.toUpperCase();
-    if (!knownTickers.has(ticker)) {
+    const ticker = entry.ticker.trim().toUpperCase();
+    if (!TICKER_PATTERN.test(ticker)) {
       invalid = true;
       continue;
     }
@@ -187,22 +200,37 @@ export interface ShortlistStore {
   markHandoffFocused(): void;
   /** Ends the Shortlist visit: clears a handoff whose note was already focused. */
   endShortlistVisit(): void;
+  /** Re-reads storage, e.g. after another tab changed it. */
+  refresh(): void;
 }
 
 export interface StoreOptions {
   /** Returns the storage to use. May throw (e.g. blocked site data). */
   getStorage: () => StorageLike;
+  /** Tickers in the current catalog. Only these are shown; others stay stored but hidden. */
   knownTickers: ReadonlySet<string>;
   now?: () => Date;
+  /** Calls `onChange` when another tab changes the stored shortlist. Returns an unsubscribe function. */
+  watchExternalChanges?: (onChange: () => void) => () => void;
 }
 
 const SERVER_SNAPSHOT: ShortlistSnapshot = Object.freeze({ ready: false, items: [], issue: null, handoff: null });
 
-export function createShortlistStore({ getStorage, knownTickers, now = () => new Date() }: StoreOptions): ShortlistStore {
+export function createShortlistStore({
+  getStorage,
+  knownTickers,
+  now = () => new Date(),
+  watchExternalChanges,
+}: StoreOptions): ShortlistStore {
   let snapshot: ShortlistSnapshot | null = null;
+  /** Everything stored, including entries hidden because their ticker isn't in the catalog. */
+  let entries: readonly ShortlistItem[] = [];
+  /** The raw stored string `entries` was last read from or written as. */
+  let lastRaw: string | null = null;
   /** Once the reader dismisses the storage notice, repeated write failures don't bring it back. */
   let storageNoticeDismissed = false;
   const listeners = new Set<() => void>();
+  let stopWatching: (() => void) | null = null;
 
   function storage(): StorageLike | null {
     try {
@@ -212,33 +240,53 @@ export function createShortlistStore({ getStorage, knownTickers, now = () => new
     }
   }
 
-  function load(): ShortlistSnapshot {
-    const store = storage();
-    if (!store) return { ready: true, items: [], issue: "storage-unavailable", handoff: null };
-    let raw: string | null;
-    try {
-      raw = store.getItem(STORAGE_KEY);
-    } catch {
-      return { ready: true, items: [], issue: "storage-unavailable", handoff: null };
-    }
-    const { items, invalid } = parseShortlist(raw, knownTickers);
-    if (invalid) {
-      // Replace the unreadable data so the notice doesn't come back on every load.
-      persist(items);
-    }
-    return { ready: true, items, issue: invalid ? "invalid-data" : null, handoff: null };
+  /** The entries to show: only tickers in the current catalog. Keeps the same array when nothing is hidden. */
+  function visible(all: readonly ShortlistItem[]): readonly ShortlistItem[] {
+    return all.every((item) => knownTickers.has(item.ticker)) ? all : all.filter((item) => knownTickers.has(item.ticker));
   }
 
   /** Writes synchronously so the latest change survives an immediate reload. */
   function persist(items: readonly ShortlistItem[]): boolean {
     const store = storage();
     if (!store) return false;
+    const raw = serializeShortlist(items);
     try {
-      store.setItem(STORAGE_KEY, serializeShortlist(items));
+      store.setItem(STORAGE_KEY, raw);
+      lastRaw = raw;
       return true;
     } catch {
       return false;
     }
+  }
+
+  /**
+   * Brings `entries` up to date with storage. Returns the issue found, if any.
+   * When storage can't be read, the in-memory entries stay as they are.
+   */
+  function sync(): ShortlistIssue | null {
+    const store = storage();
+    if (!store) return "storage-unavailable";
+    let raw: string | null;
+    try {
+      raw = store.getItem(STORAGE_KEY);
+    } catch {
+      return "storage-unavailable";
+    }
+    if (raw === lastRaw) return null;
+    const { items, invalid } = parseShortlist(raw);
+    entries = items;
+    lastRaw = raw;
+    if (invalid) {
+      // Replace the unreadable data so the notice doesn't come back on every load.
+      persist(items);
+      return "invalid-data";
+    }
+    return null;
+  }
+
+  function load(): ShortlistSnapshot {
+    const issue = sync();
+    return { ready: true, items: visible(entries), issue, handoff: null };
   }
 
   function current(): ShortlistSnapshot {
@@ -251,41 +299,80 @@ export function createShortlistStore({ getStorage, knownTickers, now = () => new
     listeners.forEach((listener) => listener());
   }
 
-  function commit(items: readonly ShortlistItem[]) {
+  /** Publishes `entries` if the visible list changed, keeping the snapshot stable otherwise. */
+  function publish(issue: ShortlistIssue | null) {
     const prev = current();
-    if (items === prev.items) return;
-    const ok = persist(items);
-    const issue = ok || storageNoticeDismissed ? prev.issue : "storage-unavailable";
+    const items = sameItems(prev.items, visible(entries)) ? prev.items : visible(entries);
+    if (items === prev.items && issue === prev.issue) return;
     emit({ ...prev, items, issue });
+  }
+
+  /**
+   * Read-modify-write: re-reads storage, applies one change to the latest
+   * entries, and writes the result. A change that leaves the list as it was
+   * writes nothing.
+   */
+  function mutate(change: (items: readonly ShortlistItem[]) => readonly ShortlistItem[]) {
+    const prevIssue = current().issue;
+    const syncIssue = sync();
+    const next = change(entries);
+    let issue: ShortlistIssue | null = syncIssue === "invalid-data" ? "invalid-data" : prevIssue;
+    if (next !== entries) {
+      entries = next;
+      const ok = persist(next);
+      if (!ok && !storageNoticeDismissed) issue = "storage-unavailable";
+    }
+    publish(issue);
   }
 
   function setHandoff(handoff: Handoff | null) {
     emit({ ...current(), handoff });
   }
 
+  function refresh() {
+    if (snapshot === null) return; // not loaded yet: the first read will be current
+    const issue = sync();
+    publish(issue === "invalid-data" ? issue : current().issue);
+  }
+
   return {
     subscribe(listener) {
       listeners.add(listener);
-      return () => listeners.delete(listener);
+      if (listeners.size === 1 && watchExternalChanges) stopWatching = watchExternalChanges(refresh);
+      return () => {
+        listeners.delete(listener);
+        if (listeners.size === 0 && stopWatching) {
+          stopWatching();
+          stopWatching = null;
+        }
+      };
     },
     getSnapshot: current,
     getServerSnapshot: () => SERVER_SNAPSHOT,
     save(ticker) {
       if (!knownTickers.has(ticker.toUpperCase())) return;
-      commit(addItem(current().items, ticker, now()));
+      mutate((items) => addItem(items, ticker, now()));
     },
     remove(ticker) {
-      commit(removeItem(current().items, ticker));
+      mutate((items) => removeItem(items, ticker));
     },
     setNote(ticker, field, value) {
-      commit(updateNote(current().items, ticker, field, value));
+      mutate((items) => {
+        const item = items.find((i) => i.ticker === ticker.toUpperCase());
+        if (!item || item[field] === clampNote(value)) return items;
+        return updateNote(items, ticker, field, value);
+      });
     },
     adoptQuestion(ticker, question) {
       if (!knownTickers.has(ticker.toUpperCase())) return null;
-      const result = adoptQuestionIn(current().items, ticker, question, now());
-      commit(result.items);
-      setHandoff({ ticker: ticker.toUpperCase(), field: "check", outcome: result.outcome, focused: false });
-      return result.outcome;
+      let outcome: AdoptOutcome = "kept";
+      mutate((items) => {
+        const result = adoptQuestionIn(items, ticker, question, now());
+        outcome = result.outcome;
+        return result.items;
+      });
+      setHandoff({ ticker: ticker.toUpperCase(), field: "check", outcome, focused: false });
+      return outcome;
     },
     markHandoffFocused() {
       const { handoff } = current();
@@ -295,6 +382,7 @@ export function createShortlistStore({ getStorage, knownTickers, now = () => new
       const { handoff } = current();
       if (handoff?.focused) setHandoff(null);
     },
+    refresh,
     dismissIssue() {
       const prev = current();
       if (prev.issue === null) return;
@@ -302,4 +390,12 @@ export function createShortlistStore({ getStorage, knownTickers, now = () => new
       emit({ ...prev, issue: null });
     },
   };
+}
+
+function sameItems(a: readonly ShortlistItem[], b: readonly ShortlistItem[]): boolean {
+  return (
+    a === b ||
+    (a.length === b.length &&
+      a.every((x, i) => x.ticker === b[i].ticker && x.savedAt === b[i].savedAt && x.why === b[i].why && x.check === b[i].check))
+  );
 }

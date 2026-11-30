@@ -162,6 +162,9 @@ export default async function BriefPage({ params }: PageProps<"/company/[ticker]
               <strong>Why look closer:</strong> {update.whyInvestigate}
             </p>
             <SourceLine source={update.source} />
+            {update.additionalSources?.map((source) => (
+              <SourceLine key={source.url} source={source} label="Also see" />
+            ))}
           </>
         ) : (
           <UnavailableField field={update} />

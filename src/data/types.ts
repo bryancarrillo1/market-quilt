@@ -75,6 +75,8 @@ export interface CompanyUpdate {
   whatHappened: string;
   whyInvestigate: string;
   source: Source;
+  /** Other documents that support part of the update, e.g. a filing behind "why look closer". */
+  additionalSources?: Source[];
 }
 
 export interface Risk {

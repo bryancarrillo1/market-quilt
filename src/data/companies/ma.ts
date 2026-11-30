@@ -101,9 +101,9 @@ export const mastercard: Company = {
   nextQuestion: {
     status: "verified",
     question:
-      "Is Mastercard becoming less dependent on its card network as value-added services grow, and how steady has that growth been?",
+      "How has the share of Mastercard's net revenue that comes from value-added services changed, and what does Mastercard say is driving it?",
     howToStart:
-      "In the third quarter of 2026, value-added services and solutions brought in $4.1 billion, up 19% and about 41% of net revenue, while payment network revenue grew 11%. Mastercard credits that growth to its key drivers, demand for its services and pricing, without saying how much came from each. Track both revenue lines in Note 3 of each 10-Q, and see Item 1 of the 10-K for what the services include.",
+      "Value-added services and solutions were 41.4% of net revenue in the third quarter of 2026 ($4.1 billion of $9.8 billion), up from 39.8% a year earlier. Mastercard credits their growth to its key drivers (the same volume and transaction trends behind its network revenue), demand for its services and pricing, without saying how much came from each. That means the revenue mix alone doesn't show how independent these services are from the card network. Track both revenue lines in Note 3 of each 10-Q, and see Item 1 of the 10-K for what the services include.",
     conceptQuestion: {
       question:
         "Mastercard kept about 60 cents of operating income from each dollar of net revenue last quarter. How does that compare with Visa or a retailer like Walmart, and what about each business explains the difference?",

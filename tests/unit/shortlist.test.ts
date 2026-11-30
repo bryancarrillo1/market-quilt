@@ -107,7 +107,7 @@ describe("remove and notes", () => {
 
 describe("parsing stored data", () => {
   it("treats missing data as an empty list without an issue", () => {
-    expect(parseShortlist(null, known)).toEqual({ items: [], invalid: false });
+    expect(parseShortlist(null)).toEqual({ items: [], invalid: false });
   });
 
   it.each([
@@ -116,7 +116,7 @@ describe("parsing stored data", () => {
     ["items not an array", JSON.stringify({ version: 1, items: "COST" })],
     ["an array at the top level", JSON.stringify([{ ticker: "COST" }])],
   ])("resets to empty and flags %s", (_label, raw) => {
-    expect(parseShortlist(raw, known)).toEqual({ items: [], invalid: true });
+    expect(parseShortlist(raw)).toEqual({ items: [], invalid: true });
   });
 
   it("dedupes tampered duplicates, keeping the first entry", () => {
@@ -127,24 +127,27 @@ describe("parsing stored data", () => {
         { ticker: "cost", savedAt: "2026-11-02T00:00:00Z", why: "second", check: "" },
       ],
     });
-    const { items } = parseShortlist(raw, known);
+    const { items } = parseShortlist(raw);
     expect(items).toHaveLength(1);
     expect(items[0].why).toBe("first");
   });
 
-  it("drops unknown tickers and malformed entries, keeps the rest", () => {
+  it("drops malformed entries but keeps tickers outside the catalog", () => {
     const raw = JSON.stringify({
       version: 1,
-      items: [{ ticker: "ZZZZ" }, 42, { ticker: "V", why: 7 }],
+      items: [{ ticker: "ZZZZ", savedAt: "2026-11-01T00:00:00Z", why: "kept", check: "" }, 42, { ticker: "" }, { ticker: "V", why: 7 }],
     });
-    const result = parseShortlist(raw, known);
+    const result = parseShortlist(raw);
     expect(result.invalid).toBe(true);
-    expect(result.items).toEqual([{ ticker: "V", savedAt: new Date(0).toISOString(), why: "", check: "" }]);
+    expect(result.items).toEqual([
+      { ticker: "ZZZZ", savedAt: "2026-11-01T00:00:00Z", why: "kept", check: "" },
+      { ticker: "V", savedAt: new Date(0).toISOString(), why: "", check: "" },
+    ]);
   });
 
   it("round-trips through serialize", () => {
     const items = addItem([], "COST", fixedNow());
-    expect(parseShortlist(serializeShortlist(items), known).items).toEqual(items);
+    expect(parseShortlist(serializeShortlist(items)).items).toEqual(items);
   });
 });
 
@@ -296,5 +299,130 @@ describe("Use this question (adoptQuestion)", () => {
     const store = makeStore(new MemoryStorage());
     expect(store.adoptQuestion("XYZ", QUESTION)).toBeNull();
     expect(store.getSnapshot().handoff).toBeNull();
+  });
+});
+
+describe("catalog changes never delete saved notes", () => {
+  it("hides an entry whose ticker leaves the catalog, keeps it stored, and shows it again when the ticker returns", () => {
+    const storage = new MemoryStorage();
+    const withV = createShortlistStore({ getStorage: () => storage, knownTickers: new Set(["COST", "V"]), now: fixedNow });
+    withV.save("V");
+    withV.setNote("V", "why", "Network effects");
+    withV.save("COST");
+
+    // A release without Visa in the catalog.
+    const withoutV = createShortlistStore({ getStorage: () => storage, knownTickers: new Set(["COST"]), now: fixedNow });
+    expect(withoutV.getSnapshot().items.map((i) => i.ticker)).toEqual(["COST"]);
+    expect(withoutV.getSnapshot().issue).toBeNull();
+    // Edits to other companies in that release don't drop the hidden entry.
+    withoutV.setNote("COST", "check", "Traffic vs ticket");
+    withoutV.save("COST");
+    expect(storage.stored().items.map((i: { ticker: string }) => i.ticker)).toEqual(["V", "COST"]);
+
+    // Visa returns: its note is still there.
+    const restored = createShortlistStore({ getStorage: () => storage, knownTickers: new Set(["COST", "V"]), now: fixedNow });
+    expect(restored.getSnapshot().items).toEqual([
+      { ticker: "V", savedAt: fixedNow().toISOString(), why: "Network effects", check: "" },
+      { ticker: "COST", savedAt: fixedNow().toISOString(), why: "", check: "Traffic vs ticket" },
+    ]);
+  });
+
+  it("existing v1 data from before this change loads unchanged", () => {
+    const storage = new MemoryStorage();
+    const legacy = { version: 1, items: [{ ticker: "COST", savedAt: "2026-11-29T10:00:00.000Z", why: "I shop there", check: "Comps" }] };
+    storage.data.set(STORAGE_KEY, JSON.stringify(legacy));
+    const store = makeStore(storage);
+    expect(store.getSnapshot()).toMatchObject({ issue: null, items: legacy.items });
+    expect(storage.writes).toBe(0);
+  });
+});
+
+describe("several tabs share one shortlist (read-modify-write)", () => {
+  function twoTabs() {
+    const storage = new MemoryStorage();
+    storage.data.set(
+      STORAGE_KEY,
+      JSON.stringify({ version: 1, items: [{ ticker: "COST", savedAt: "2026-11-01T00:00:00.000Z", why: "", check: "" }] }),
+    );
+    const a = makeStore(storage);
+    const b = makeStore(storage);
+    a.getSnapshot();
+    b.getSnapshot(); // both tabs have loaded before either edits
+    return { storage, a, b };
+  }
+
+  it("a note edited in tab A survives a different note edited later in stale tab B", () => {
+    const { storage, a, b } = twoTabs();
+    a.setNote("COST", "why", "From A");
+    b.setNote("COST", "check", "From B");
+    expect(storage.stored().items).toEqual([
+      { ticker: "COST", savedAt: "2026-11-01T00:00:00.000Z", why: "From A", check: "From B" },
+    ]);
+    expect(b.getSnapshot().items[0]).toMatchObject({ why: "From A", check: "From B" });
+  });
+
+  it("saving or removing another company in a stale tab keeps unrelated notes", () => {
+    const { storage, a, b } = twoTabs();
+    a.save("AAPL");
+    a.setNote("COST", "why", "From A");
+    b.save("V");
+    b.remove("AAPL");
+    expect(storage.stored().items).toEqual([
+      { ticker: "COST", savedAt: "2026-11-01T00:00:00.000Z", why: "From A", check: "" },
+      { ticker: "V", savedAt: fixedNow().toISOString(), why: "", check: "" },
+    ]);
+  });
+
+  it("Use this question in a stale tab fills an empty note without losing tab A's edit", () => {
+    const { storage, a, b } = twoTabs();
+    a.setNote("COST", "why", "From A");
+    expect(b.adoptQuestion("COST", "Q?")).toBe("filled");
+    expect(storage.stored().items[0]).toMatchObject({ why: "From A", check: "Q?" });
+    expect(b.getSnapshot().handoff).toMatchObject({ ticker: "COST", outcome: "filled", focused: false });
+  });
+
+  it("Use this question in a stale tab keeps a check note another tab already wrote", () => {
+    const { storage, a, b } = twoTabs();
+    a.setNote("COST", "check", "Mine from A");
+    expect(b.adoptQuestion("COST", "Q?")).toBe("kept");
+    expect(storage.stored().items[0].check).toBe("Mine from A");
+    expect(b.getSnapshot().items[0].check).toBe("Mine from A");
+  });
+
+  it("refresh() picks up another tab's change and notifies subscribers; an unchanged read keeps the snapshot", () => {
+    const { a, b } = twoTabs();
+    let calls = 0;
+    b.subscribe(() => calls++);
+    const before = b.getSnapshot();
+    b.refresh();
+    expect(b.getSnapshot()).toBe(before);
+    a.setNote("COST", "why", "From A");
+    b.refresh();
+    expect(calls).toBe(1);
+    expect(b.getSnapshot().items[0].why).toBe("From A");
+  });
+
+  it("watches external changes only while someone is subscribed", () => {
+    const storage = new MemoryStorage();
+    let watching = 0;
+    let fire: () => void = () => {};
+    const store = createShortlistStore({
+      getStorage: () => storage,
+      knownTickers: known,
+      now: fixedNow,
+      watchExternalChanges: (onChange) => {
+        watching++;
+        fire = onChange;
+        return () => watching--;
+      },
+    });
+    store.getSnapshot();
+    const off = store.subscribe(() => {});
+    expect(watching).toBe(1);
+    storage.data.set(STORAGE_KEY, JSON.stringify({ version: 1, items: [{ ticker: "V", savedAt: "x", why: "", check: "" }] }));
+    fire();
+    expect(store.getSnapshot().items.map((i) => i.ticker)).toEqual(["V"]);
+    off();
+    expect(watching).toBe(0);
   });
 });

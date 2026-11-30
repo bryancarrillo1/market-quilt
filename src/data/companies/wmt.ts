@@ -104,9 +104,9 @@ export const walmart: Company = {
   nextQuestion: {
     status: "verified",
     question:
-      "Is Walmart's profit growing faster than its sales because of higher-margin businesses like advertising and membership, or because of one-time items such as tariff refunds?",
+      "When Walmart's profit grows faster than its sales, what does Walmart say is driving the change in its margins?",
     howToStart:
-      "Walmart's long-term goal is operating income growing faster than net sales. In the quarter ended October 31, 2026, Walmart U.S. operating income rose 9.0% on net sales growth of 3.6%, and its membership and other income rose to $951 million from $665 million. Walmart also received about $3.0 billion of tariff refunds over the first nine months of the year, mostly in Walmart U.S., which lowered cost of sales. The 10-Q's segment note and MD&A break these out each quarter. Walmart's quarterly release and filings give advertising only as growth rates, not in dollars.",
+      "Walmart's long-term goal is operating income growing faster than net sales. In the quarter ended October 31, 2026, Walmart U.S. operating income rose 9.0% on net sales growth of 3.6%, and tariff refunds were only about $0.1 billion; Walmart credits the quarter's higher gross profit rate mainly to business and merchandise mix in Walmart U.S. and the timing of a Flipkart sales event. Over the nine months, Walmart U.S. operating income rose 11.6% on sales growth of 3.8%, and Walmart received about $3.0 billion of tariff refunds, mostly in Walmart U.S., which it says also lifted the nine-month gross profit rate. The 10-Q's MD&A (Margin) and segment note give these figures and drivers each quarter. Advertising is reported only as growth rates, not in dollars.",
     conceptQuestion: {
       question:
         "Walmart's operating margin is only a few percent of sales. Why does that make small changes in its costs or business mix matter so much to its profit?",

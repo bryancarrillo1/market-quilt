@@ -92,9 +92,9 @@ export const microsoft: Company = {
   },
   nextQuestion: {
     status: "verified",
-    question: "Is Microsoft's spending on data centres growing faster than the cloud revenue it is meant to produce?",
+    question: "Is Microsoft's reported capital spending growing faster than its cloud revenue?",
     howToStart:
-      "In the quarter ended September 30, 2026, additions to property and equipment were $39.4 billion, about double the $19.4 billion a year earlier, while Microsoft Cloud revenue grew 30%. Compare the two in each 10-Q: spending is in the cash flow statement and cloud revenue in MD&A. Microsoft also leases data centres, so check the leases note (Note 12) for new finance leases.",
+      "Microsoft doesn't report data-centre spending on its own. The closest figure is companywide additions to property and equipment, which also cover other facilities and computer systems, so treat it as a proxy. In the quarter ended September 30, 2026, it was $39.4 billion, about double the $19.4 billion a year earlier, while Microsoft Cloud revenue grew 30%. Compare the two in each 10-Q: spending is in the cash flow statement and cloud revenue in MD&A. Microsoft also leases data centres, so check the leases note (Note 12) for new finance leases, which are reported separately from that figure.",
     conceptQuestion: {
       question:
         "How does Microsoft's free cash flow compare with its net income, and why might the gap widen while it is building data centres?",

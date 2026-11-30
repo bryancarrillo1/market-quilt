@@ -19,6 +19,7 @@ function sourcesOf(company: Company): Source[] {
     howItMakesMoney.status === "verified" ? howItMakesMoney.source : null,
     metric.status === "verified" ? metric.source : null,
     update.status === "verified" ? update.source : null,
+    ...(update.status === "verified" ? (update.additionalSources ?? []) : []),
     risk.status === "verified" ? risk.source : null,
     nextQuestion.status === "verified" ? nextQuestion.startHere : null,
   ].filter((s): s is Source => s !== null);
@@ -85,6 +86,7 @@ describe("editorial data", () => {
           expectValidDate(update.publishedDate, "update.publishedDate");
           expect(update.whatHappened.trim()).not.toBe("");
           expectValidSource(update.source, "update.source");
+          for (const extra of update.additionalSources ?? []) expectValidSource(extra, "update.additionalSources");
         }
         if (risk.status === "verified") {
           expect(risk.heading.trim()).not.toBe("");

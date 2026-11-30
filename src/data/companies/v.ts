@@ -91,9 +91,9 @@ export const visa: Company = {
   },
   nextQuestion: {
     status: "verified",
-    question: "Are the incentives Visa pays banks and other clients growing faster than the revenue they help bring in?",
+    question: "Are the incentives Visa pays banks and other clients taking a growing share of its revenue before incentives?",
     howToStart:
-      "In fiscal 2026, client incentives rose 16% to $18.3 billion while net revenue rose 15%. In the fourth quarter alone, incentives rose 21% against net revenue growth of 13%. Every Visa 10-Q and 10-K lists gross revenue by category and client incentives in MD&A, with the reasons for each change.",
+      "Add Visa's four revenue categories (service, data processing, international transaction and other revenue) to get revenue before incentives: $64.2 billion in fiscal 2026, up 15%. Client incentives were $18.3 billion, up 16%, or 28.5% of that total, compared with 28.3% in fiscal 2025. In the fiscal fourth quarter they were 29.7% ($5.1 billion of $17.3 billion). Every Visa 10-Q and 10-K lists the revenue categories and client incentives in MD&A, with the reasons for each change.",
     conceptQuestion: {
       question:
         "Why might a payments network become more valuable as more cardholders and merchants use it, and what could weaken that advantage?",
