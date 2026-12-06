@@ -9,8 +9,12 @@
     "lint": "eslint .",
     "typecheck": "next typegen && tsc --noEmit",
     "test": "vitest run",
-    "test:e2e": "npm run build && playwright test",
-    "verify": "npm run lint && npm run typecheck && npm test && npm run test:e2e"
+    "test:e2e": "NEXT_PUBLIC_LOGO_DEV_TOKEN=pk_e2e_placeholder npm run build && npm run test:build && playwright test",
+    "verify": "npm run lint && npm run typecheck && npm test && npm run test:e2e",
+    "test:build": "vitest run --config vitest.build.config.mts",
+    "refresh:fetch": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/refresh/fetch-fixtures.ts",
+    "refresh:replay": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/refresh/replay.ts",
+    "refresh:approve": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/refresh/approve.ts"
   },
   "dependencies": {
     "next": "16.4.6",

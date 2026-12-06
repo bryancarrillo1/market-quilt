@@ -1,0 +1,46 @@
+{
+  "cik": "0001035267",
+  "fetchedOn": "2026-12-04",
+  "documents": [
+    {
+      "key": "isrg-2026-q2-release",
+      "ticker": "ISRG",
+      "cik": "0001035267",
+      "form": "8-K",
+      "exhibit": "EX-99.1",
+      "accession": "0001035267-26-000047",
+      "url": "https://www.sec.gov/Archives/edgar/data/1035267/000103526726000047/q226ex-991earningsrelease.htm",
+      "filed": "2026-07-16",
+      "title": "Intuitive Announces Second Quarter Earnings",
+      "publisher": "Intuitive Surgical, Inc., earnings release (Exhibit 99.1 to Form 8-K)",
+      "path": "0001035267-26-000047/q226ex-991earningsrelease.htm",
+      "sha256": "ef38a8318cc5094c56539e8d89ca4586631df2f6465366d03804ac640a663db1",
+      "bytes": 310667
+    },
+    {
+      "key": "isrg-2026-q3-release",
+      "ticker": "ISRG",
+      "cik": "0001035267",
+      "form": "8-K",
+      "exhibit": "EX-99.1",
+      "accession": "0001035267-26-000067",
+      "url": "https://www.sec.gov/Archives/edgar/data/1035267/000103526726000067/q326ex-991earningsrelease.htm",
+      "filed": "2026-10-20",
+      "title": "Intuitive Announces Third Quarter Earnings",
+      "publisher": "Intuitive Surgical, Inc., earnings release (Exhibit 99.1 to Form 8-K)",
+      "path": "0001035267-26-000067/q326ex-991earningsrelease.htm",
+      "sha256": "18793ab98dfc05d0cfd97086492e1e561b27bbd6027420e4362d590d30ea4517",
+      "bytes": 323760
+    }
+  ],
+  "companyFacts": {
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001035267.json",
+    "path": "companyfacts.json",
+    "concepts": [
+      "RevenueFromContractWithCustomerExcludingAssessedTax",
+      "EarningsPerShareDiluted"
+    ],
+    "keptFactsEndingOnOrAfter": "2025-01-01",
+    "sha256": "b5c639e208e06136464deca700534e64300bb6828b882f48a054157e1de8d7d1"
+  }
+}

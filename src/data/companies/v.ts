@@ -22,9 +22,23 @@ export const visa: Company = {
   ticker: "V",
   name: "Visa",
   cik: "0001403161",
-  category: "payments",
+  sector: "financials",
+  industry: "Payment networks",
   oneLiner:
     "Runs the Visa card network, earning fees when payments move between shoppers' banks and merchants' banks.",
+  hook: {
+    text: "Visa gave banks and other clients $18.3 billion in incentives in fiscal 2026, money it subtracts before reporting revenue.",
+    source: { ...visa10K, location: "Item 7. MD&A, Results of Operations: Net Revenue (Client incentives)" },
+  },
+  themes: [
+    {
+      theme: "behind-other-businesses",
+      mechanism: "Paid by banks",
+      reason:
+        "Visa earns its revenue primarily from banks (those that issue its cards and those that serve merchants), not from the shoppers who use the cards.",
+      source: { ...visa10K, location: "Note 1. Summary of Significant Accounting Policies (Revenue recognition)" },
+    },
+  ],
   lastReviewed: "2026-11-30",
   howItMakesMoney: {
     status: "verified",

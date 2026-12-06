@@ -29,9 +29,23 @@ export const mastercard: Company = {
   ticker: "MA",
   name: "Mastercard",
   cik: "0001141391",
-  category: "payments",
+  sector: "financials",
+  industry: "Payment networks",
   oneLiner:
     "Runs a card network that links shoppers' banks with merchants' banks, and sells services such as security, data insights and processing.",
+  hook: {
+    text: "Value-added services were 41% of Mastercard's net revenue in the third quarter of 2026, up from 40% a year earlier.",
+    source: { ...mastercard10Q, location: "Note 3. Revenue" },
+  },
+  themes: [
+    {
+      theme: "behind-other-businesses",
+      mechanism: "Paid by banks",
+      reason:
+        "Mastercard charges its network fees, 59% of its 2025 net revenue, to card-issuing banks, merchants' banks and other market participants, not to cardholders.",
+      source: { ...mastercard10K, location: "Note 3. Revenue (Payment network; net revenue by category); Item 1. Business" },
+    },
+  ],
   lastReviewed: "2026-11-30",
   howItMakesMoney: {
     status: "verified",

@@ -2,21 +2,30 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect } from "react";
-import { shortlistStore, useShortlist } from "@/lib/useShortlist";
+import { useShortlist } from "@/lib/useShortlist";
 
 export function SiteHeader() {
   const pathname = usePathname();
   const { ready, items } = useShortlist();
-  const onExplore = pathname === "/";
+  const onExplore = pathname === "/" || pathname.startsWith("/sectors/") || pathname.startsWith("/themes/");
   const onShortlist = pathname === "/shortlist";
 
-  // Leaving the Shortlist ends that visit, so a "Use this question"
-  // confirmation doesn't reappear on a normal return. The header is always
-  // mounted, so it sees every navigation.
-  useEffect(() => {
-    if (!onShortlist) shortlistStore.endShortlistVisit();
-  }, [onShortlist]);
+  if (pathname.startsWith("/demo/")) {
+    // Inside the mock brokerage: say plainly that it's a demo and how to get back.
+    return (
+      <header className="site-header site-header--demo">
+        <div className="site-header__inner">
+          <p className="site-header__demo-note">
+            <strong>Mock brokerage demo.</strong> The brokerage around it is made up. The discovery content is the
+            same reviewed content as the standalone app.
+          </p>
+          <Link href="/" className="site-header__demo-exit">
+            Open the standalone app
+          </Link>
+        </div>
+      </header>
+    );
+  }
 
   return (
     <header className="site-header">

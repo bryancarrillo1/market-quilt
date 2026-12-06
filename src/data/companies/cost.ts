@@ -29,9 +29,23 @@ export const costco: Company = {
   ticker: "COST",
   name: "Costco Wholesale",
   cik: "0000909832",
-  category: "retail",
+  sector: "consumer-staples",
+  industry: "Warehouse clubs",
   oneLiner:
     "Runs members-only warehouse stores that sell a limited range of goods in bulk at low prices.",
+  hook: {
+    text: "Costco runs at much lower gross margins than most retailers, and calls its membership format integral to its profitability.",
+    source: { ...costco10K, location: "Item 1. Business; Item 7. MD&A (Membership Fees)" },
+  },
+  themes: [
+    {
+      theme: "repeat-revenue",
+      mechanism: "Membership fees",
+      reason:
+        "Shoppers pay a yearly membership fee ($65 in the U.S.), and 92.3% of U.S. and Canadian members renewed in fiscal 2026.",
+      source: { ...costco10K, location: "Item 1. Business (Membership)" },
+    },
+  ],
   lastReviewed: "2026-11-29",
   howItMakesMoney: {
     status: "verified",

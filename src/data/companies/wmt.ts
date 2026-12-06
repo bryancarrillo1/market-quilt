@@ -29,9 +29,15 @@ export const walmart: Company = {
   ticker: "WMT",
   name: "Walmart",
   cik: "0000104169",
-  category: "retail",
+  sector: "consumer-staples",
+  industry: "Supercenters and warehouse clubs",
   oneLiner:
     "Runs Walmart stores, Sam's Club warehouse clubs and their websites, selling groceries and general merchandise at everyday low prices.",
+  hook: {
+    text: "Walmart's goal is to grow operating income faster than sales, partly by expanding higher-margin businesses such as digital advertising.",
+    source: { ...walmart10Q, location: "Item 2. MD&A (Margin)" },
+  },
+  themes: [],
   lastReviewed: "2026-11-30",
   howItMakesMoney: {
     status: "verified",

@@ -1,0 +1,778 @@
+{
+  "kind": "refresh-candidate",
+  "schemaVersion": 1,
+  "ticker": "ISRG",
+  "filing": {
+    "cik": "0001035267",
+    "accession": "0001035267-26-000067",
+    "form": "8-K",
+    "exhibit": "EX-99.1",
+    "documentUrl": "https://www.sec.gov/Archives/edgar/data/1035267/000103526726000067/q326ex-991earningsrelease.htm",
+    "documentKey": "isrg-2026-q3-release",
+    "filed": "2026-10-20",
+    "period": {
+      "kind": "quarter",
+      "year": 2026,
+      "quarter": 3,
+      "start": "2026-07-01",
+      "end": "2026-09-30"
+    }
+  },
+  "drafter": "isrg-release-template@1",
+  "fields": [
+    {
+      "field": "metric.value",
+      "status": "drafted",
+      "text": "15%",
+      "evidenceIds": [
+        "E-procedures"
+      ],
+      "citations": [
+        {
+          "id": "E-procedures",
+          "excerpt": "Worldwide procedures (da Vinci and Ion combined) grew approximately 15% compared with the third quarter of 2025. Da Vinci procedures grew approximately 14%, and Ion procedures grew approximately 31%."
+        }
+      ]
+    },
+    {
+      "field": "metric.headline",
+      "status": "drafted",
+      "text": "Procedures performed on Intuitive's systems grew about 15% from a year earlier.",
+      "evidenceIds": [
+        "E-procedures"
+      ],
+      "citations": [
+        {
+          "id": "E-procedures",
+          "excerpt": "Worldwide procedures (da Vinci and Ion combined) grew approximately 15% compared with the third quarter of 2025. Da Vinci procedures grew approximately 14%, and Ion procedures grew approximately 31%."
+        }
+      ]
+    },
+    {
+      "field": "metric.period",
+      "status": "drafted",
+      "text": "Third quarter of 2026: the three months ended September 30, 2026",
+      "evidenceIds": [
+        "E-dateline"
+      ],
+      "citations": [
+        {
+          "id": "E-dateline",
+          "excerpt": "SUNNYVALE, CALIF., October 20, 2026 – Intuitive (the “Company”) (Nasdaq: ISRG), a global technology leader in minimally invasive care and the pioneer of robotic-assisted surgery, today announced financial results for the quarter ended September 30, 2026."
+        }
+      ]
+    },
+    {
+      "field": "metric.context",
+      "status": "drafted",
+      "text": "Da Vinci procedures grew about 14%, and Ion procedures about 31%.",
+      "evidenceIds": [
+        "E-procedures"
+      ],
+      "citations": [
+        {
+          "id": "E-procedures",
+          "excerpt": "Worldwide procedures (da Vinci and Ion combined) grew approximately 15% compared with the third quarter of 2025. Da Vinci procedures grew approximately 14%, and Ion procedures grew approximately 31%."
+        }
+      ]
+    },
+    {
+      "field": "metric.whyItMatters",
+      "status": "drafted",
+      "text": "In the same quarter, instruments and accessories revenue rose 18% to $1.80 billion, which Intuitive attributes primarily to procedure growth. For all of 2026 it expects worldwide da Vinci procedures to grow about 14% to 15%.",
+      "evidenceIds": [
+        "E-instruments-revenue",
+        "E-procedure-outlook"
+      ],
+      "citations": [
+        {
+          "id": "E-instruments-revenue",
+          "excerpt": "Third quarter 2026 instruments and accessories revenue increased by 18% to $1.80 billion, compared with $1.52 billion in the third quarter of 2025. The increase in instruments and accessories revenue was primarily driven by approximately 14% growth in da Vinci procedure volume and approximately 31% growth in Ion procedure volume."
+        },
+        {
+          "id": "E-procedure-outlook",
+          "excerpt": "Worldwide da Vinci procedure growth of approximately 14% to 15% in 2026."
+        }
+      ]
+    },
+    {
+      "field": "update.publishedDate",
+      "status": "drafted",
+      "text": "2026-10-20",
+      "evidenceIds": [
+        "E-dateline"
+      ],
+      "citations": [
+        {
+          "id": "E-dateline",
+          "excerpt": "SUNNYVALE, CALIF., October 20, 2026 – Intuitive (the “Company”) (Nasdaq: ISRG), a global technology leader in minimally invasive care and the pioneer of robotic-assisted surgery, today announced financial results for the quarter ended September 30, 2026."
+        }
+      ]
+    },
+    {
+      "field": "update.headline",
+      "status": "drafted",
+      "text": "Third-quarter 2026 results",
+      "evidenceIds": [
+        "E-dateline"
+      ],
+      "citations": [
+        {
+          "id": "E-dateline",
+          "excerpt": "SUNNYVALE, CALIF., October 20, 2026 – Intuitive (the “Company”) (Nasdaq: ISRG), a global technology leader in minimally invasive care and the pioneer of robotic-assisted surgery, today announced financial results for the quarter ended September 30, 2026."
+        }
+      ]
+    },
+    {
+      "field": "update.whatHappened",
+      "status": "drafted",
+      "text": "For the quarter ended September 30, 2026, revenue rose 22% to $3.05 billion, and Intuitive placed 546 da Vinci systems, up from 427 a year earlier. GAAP earnings fell to $1.49 per diluted share from $1.95.",
+      "evidenceIds": [
+        "E-dateline",
+        "E-revenue",
+        "C-revenue-growth",
+        "F-revenue-current",
+        "F-revenue-prior-year",
+        "E-placements",
+        "E-gaap-eps",
+        "F-eps-current",
+        "F-eps-prior-year"
+      ],
+      "citations": [
+        {
+          "id": "E-dateline",
+          "excerpt": "SUNNYVALE, CALIF., October 20, 2026 – Intuitive (the “Company”) (Nasdaq: ISRG), a global technology leader in minimally invasive care and the pioneer of robotic-assisted surgery, today announced financial results for the quarter ended September 30, 2026."
+        },
+        {
+          "id": "E-revenue",
+          "excerpt": "Third quarter 2026 revenue of $3.05 billion increased 22%, compared with $2.51 billion in the third quarter of 2025."
+        },
+        {
+          "id": "C-revenue-growth",
+          "excerpt": "Revenue growth from the same quarter a year earlier, from Company Facts: (3,048,700,000 − 2,505,100,000) ÷ 2,505,100,000 = 21.70%, shown as 22%"
+        },
+        {
+          "id": "F-revenue-current",
+          "excerpt": "{\"start\":\"2026-07-01\",\"end\":\"2026-09-30\",\"val\":3048700000,\"accn\":\"0001035267-26-000071\",\"fy\":2026,\"fp\":\"Q3\",\"form\":\"10-Q\",\"filed\":\"2026-10-21\",\"frame\":\"CY2026Q3\"}"
+        },
+        {
+          "id": "F-revenue-prior-year",
+          "excerpt": "{\"start\":\"2025-07-01\",\"end\":\"2025-09-30\",\"val\":2505100000,\"accn\":\"0001035267-26-000071\",\"fy\":2026,\"fp\":\"Q3\",\"form\":\"10-Q\",\"filed\":\"2026-10-21\",\"frame\":\"CY2025Q3\"}"
+        },
+        {
+          "id": "E-placements",
+          "excerpt": "The Company placed 546 da Vinci surgical systems, compared with 427 in the third quarter of 2025."
+        },
+        {
+          "id": "E-gaap-eps",
+          "excerpt": "Third quarter 2026 GAAP net income attributable to Intuitive Surgical, Inc. was $523 million, or $1.49 per diluted share, compared with $704 million, or $1.95 per diluted share, in the third quarter of 2025."
+        },
+        {
+          "id": "F-eps-current",
+          "excerpt": "{\"start\":\"2026-07-01\",\"end\":\"2026-09-30\",\"val\":1.49,\"accn\":\"0001035267-26-000071\",\"fy\":2026,\"fp\":\"Q3\",\"form\":\"10-Q\",\"filed\":\"2026-10-21\",\"frame\":\"CY2026Q3\"}"
+        },
+        {
+          "id": "F-eps-prior-year",
+          "excerpt": "{\"start\":\"2025-07-01\",\"end\":\"2025-09-30\",\"val\":1.95,\"accn\":\"0001035267-26-000071\",\"fy\":2026,\"fp\":\"Q3\",\"form\":\"10-Q\",\"filed\":\"2026-10-21\",\"frame\":\"CY2025Q3\"}"
+        }
+      ]
+    },
+    {
+      "field": "update.whyInvestigate",
+      "status": "drafted",
+      "text": "GAAP earnings include a $450 million pre-tax charge to settle antitrust class action litigation, $0.99 per diluted share after tax, and the settlement still needs court approval. Excluding that and other items, non-GAAP earnings rose to $3.00 from $2.40.",
+      "evidenceIds": [
+        "E-settlement-charge",
+        "E-settlement-approval",
+        "E-non-gaap-eps"
+      ],
+      "citations": [
+        {
+          "id": "E-settlement-charge",
+          "excerpt": "Third quarter 2026 GAAP net income attributable to Intuitive Surgical, Inc. included a pre-tax charge of $450 million in connection with the settlement of previously disclosed antitrust class action litigation. The third quarter 2026 expense was $347 million, net of tax, or $0.99 per diluted share."
+        },
+        {
+          "id": "E-settlement-approval",
+          "excerpt": "The settlement remains subject to preliminary and final Court approval, and there can be no assurance the Court will approve it or that individual class members will not object."
+        },
+        {
+          "id": "E-non-gaap-eps",
+          "excerpt": "Third quarter 2026 non-GAAP* net income attributable to Intuitive Surgical, Inc. was $1.05 billion, or $3.00 per diluted share, compared with $867 million, or $2.40 per diluted share, in the third quarter of 2025."
+        }
+      ]
+    }
+  ],
+  "sources": {
+    "metric": {
+      "title": "Intuitive Announces Third Quarter Earnings",
+      "publisher": "Intuitive Surgical, Inc., earnings release (Exhibit 99.1 to Form 8-K)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1035267/000103526726000067/q326ex-991earningsrelease.htm",
+      "publishedDate": "2026-10-20",
+      "location": "Q3 Highlights; Q3 Financial Summary; 2026 Financial Outlook"
+    },
+    "update": {
+      "title": "Intuitive Announces Third Quarter Earnings",
+      "publisher": "Intuitive Surgical, Inc., earnings release (Exhibit 99.1 to Form 8-K)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1035267/000103526726000067/q326ex-991earningsrelease.htm",
+      "publishedDate": "2026-10-20",
+      "location": "Q3 Highlights; Q3 Financial Summary"
+    }
+  },
+  "evidence": [
+    {
+      "sourceKind": "filing-document",
+      "cik": "0001035267",
+      "accession": "0001035267-26-000067",
+      "form": "8-K EX-99.1",
+      "documentUrl": "https://www.sec.gov/Archives/edgar/data/1035267/000103526726000067/q326ex-991earningsrelease.htm",
+      "documentKey": "isrg-2026-q3-release",
+      "id": "E-dateline",
+      "topic": "dateline",
+      "section": "Dateline",
+      "period": {
+        "kind": "quarter",
+        "year": 2026,
+        "quarter": 3,
+        "start": "2026-07-01",
+        "end": "2026-09-30"
+      },
+      "role": "current",
+      "basis": "not-applicable",
+      "excerpt": "SUNNYVALE, CALIF., October 20, 2026 – Intuitive (the “Company”) (Nasdaq: ISRG), a global technology leader in minimally invasive care and the pioneer of robotic-assisted surgery, today announced financial results for the quarter ended September 30, 2026.",
+      "values": {
+        "published": {
+          "value": 1792454400000,
+          "unit": "date",
+          "display": "October 20, 2026",
+          "metric": "release.date",
+          "role": "current"
+        },
+        "periodEnd": {
+          "value": 1790726400000,
+          "unit": "date",
+          "display": "September 30, 2026",
+          "metric": "period.end",
+          "role": "current"
+        }
+      }
+    },
+    {
+      "sourceKind": "filing-document",
+      "cik": "0001035267",
+      "accession": "0001035267-26-000067",
+      "form": "8-K EX-99.1",
+      "documentUrl": "https://www.sec.gov/Archives/edgar/data/1035267/000103526726000067/q326ex-991earningsrelease.htm",
+      "documentKey": "isrg-2026-q3-release",
+      "id": "E-procedures",
+      "topic": "procedures",
+      "section": "Q3 Highlights",
+      "period": {
+        "kind": "quarter",
+        "year": 2026,
+        "quarter": 3,
+        "start": "2026-07-01",
+        "end": "2026-09-30"
+      },
+      "role": "current",
+      "basis": "operating",
+      "excerpt": "Worldwide procedures (da Vinci and Ion combined) grew approximately 15% compared with the third quarter of 2025. Da Vinci procedures grew approximately 14%, and Ion procedures grew approximately 31%.",
+      "values": {
+        "worldwide": {
+          "value": 15,
+          "unit": "percent",
+          "display": "15",
+          "metric": "procedures.growth",
+          "role": "current"
+        },
+        "daVinci": {
+          "value": 14,
+          "unit": "percent",
+          "display": "14",
+          "metric": "procedures.da-vinci.growth",
+          "role": "current"
+        },
+        "ion": {
+          "value": 31,
+          "unit": "percent",
+          "display": "31",
+          "metric": "procedures.ion.growth",
+          "role": "current"
+        }
+      }
+    },
+    {
+      "sourceKind": "filing-document",
+      "cik": "0001035267",
+      "accession": "0001035267-26-000067",
+      "form": "8-K EX-99.1",
+      "documentUrl": "https://www.sec.gov/Archives/edgar/data/1035267/000103526726000067/q326ex-991earningsrelease.htm",
+      "documentKey": "isrg-2026-q3-release",
+      "id": "E-placements",
+      "topic": "placements",
+      "section": "Q3 Highlights",
+      "period": {
+        "kind": "quarter",
+        "year": 2026,
+        "quarter": 3,
+        "start": "2026-07-01",
+        "end": "2026-09-30"
+      },
+      "role": "current",
+      "basis": "operating",
+      "excerpt": "The Company placed 546 da Vinci surgical systems, compared with 427 in the third quarter of 2025.",
+      "values": {
+        "current": {
+          "value": 546,
+          "unit": "count",
+          "display": "546",
+          "metric": "placements.da-vinci",
+          "role": "current"
+        },
+        "prior": {
+          "value": 427,
+          "unit": "count",
+          "display": "427",
+          "metric": "placements.da-vinci",
+          "role": "prior-year"
+        }
+      }
+    },
+    {
+      "sourceKind": "filing-document",
+      "cik": "0001035267",
+      "accession": "0001035267-26-000067",
+      "form": "8-K EX-99.1",
+      "documentUrl": "https://www.sec.gov/Archives/edgar/data/1035267/000103526726000067/q326ex-991earningsrelease.htm",
+      "documentKey": "isrg-2026-q3-release",
+      "id": "E-revenue",
+      "topic": "revenue",
+      "section": "Q3 Highlights",
+      "period": {
+        "kind": "quarter",
+        "year": 2026,
+        "quarter": 3,
+        "start": "2026-07-01",
+        "end": "2026-09-30"
+      },
+      "role": "current",
+      "basis": "GAAP",
+      "excerpt": "Third quarter 2026 revenue of $3.05 billion increased 22%, compared with $2.51 billion in the third quarter of 2025.",
+      "values": {
+        "current": {
+          "value": 3.05,
+          "unit": "usd-billions",
+          "display": "3.05",
+          "metric": "revenue",
+          "role": "current"
+        },
+        "growth": {
+          "value": 22,
+          "unit": "percent",
+          "display": "22",
+          "metric": "revenue.growth",
+          "role": "current"
+        },
+        "prior": {
+          "value": 2.51,
+          "unit": "usd-billions",
+          "display": "2.51",
+          "metric": "revenue",
+          "role": "prior-year"
+        }
+      }
+    },
+    {
+      "sourceKind": "filing-document",
+      "cik": "0001035267",
+      "accession": "0001035267-26-000067",
+      "form": "8-K EX-99.1",
+      "documentUrl": "https://www.sec.gov/Archives/edgar/data/1035267/000103526726000067/q326ex-991earningsrelease.htm",
+      "documentKey": "isrg-2026-q3-release",
+      "id": "E-gaap-eps",
+      "topic": "gaap-eps",
+      "section": "Q3 Highlights",
+      "period": {
+        "kind": "quarter",
+        "year": 2026,
+        "quarter": 3,
+        "start": "2026-07-01",
+        "end": "2026-09-30"
+      },
+      "role": "current",
+      "basis": "GAAP",
+      "excerpt": "Third quarter 2026 GAAP net income attributable to Intuitive Surgical, Inc. was $523 million, or $1.49 per diluted share, compared with $704 million, or $1.95 per diluted share, in the third quarter of 2025.",
+      "values": {
+        "current": {
+          "value": 1.49,
+          "unit": "usd-per-diluted-share",
+          "display": "1.49",
+          "metric": "eps.gaap",
+          "role": "current"
+        },
+        "prior": {
+          "value": 1.95,
+          "unit": "usd-per-diluted-share",
+          "display": "1.95",
+          "metric": "eps.gaap",
+          "role": "prior-year"
+        }
+      }
+    },
+    {
+      "sourceKind": "filing-document",
+      "cik": "0001035267",
+      "accession": "0001035267-26-000067",
+      "form": "8-K EX-99.1",
+      "documentUrl": "https://www.sec.gov/Archives/edgar/data/1035267/000103526726000067/q326ex-991earningsrelease.htm",
+      "documentKey": "isrg-2026-q3-release",
+      "id": "E-non-gaap-eps",
+      "topic": "non-gaap-eps",
+      "section": "Q3 Highlights",
+      "period": {
+        "kind": "quarter",
+        "year": 2026,
+        "quarter": 3,
+        "start": "2026-07-01",
+        "end": "2026-09-30"
+      },
+      "role": "current",
+      "basis": "non-GAAP",
+      "excerpt": "Third quarter 2026 non-GAAP* net income attributable to Intuitive Surgical, Inc. was $1.05 billion, or $3.00 per diluted share, compared with $867 million, or $2.40 per diluted share, in the third quarter of 2025.",
+      "values": {
+        "current": {
+          "value": 3,
+          "unit": "usd-per-diluted-share",
+          "display": "3.00",
+          "metric": "eps.non-gaap",
+          "role": "current"
+        },
+        "prior": {
+          "value": 2.4,
+          "unit": "usd-per-diluted-share",
+          "display": "2.40",
+          "metric": "eps.non-gaap",
+          "role": "prior-year"
+        }
+      }
+    },
+    {
+      "sourceKind": "filing-document",
+      "cik": "0001035267",
+      "accession": "0001035267-26-000067",
+      "form": "8-K EX-99.1",
+      "documentUrl": "https://www.sec.gov/Archives/edgar/data/1035267/000103526726000067/q326ex-991earningsrelease.htm",
+      "documentKey": "isrg-2026-q3-release",
+      "id": "E-instruments-revenue",
+      "topic": "instruments-revenue",
+      "section": "Q3 Financial Summary",
+      "period": {
+        "kind": "quarter",
+        "year": 2026,
+        "quarter": 3,
+        "start": "2026-07-01",
+        "end": "2026-09-30"
+      },
+      "role": "current",
+      "basis": "GAAP",
+      "excerpt": "Third quarter 2026 instruments and accessories revenue increased by 18% to $1.80 billion, compared with $1.52 billion in the third quarter of 2025. The increase in instruments and accessories revenue was primarily driven by approximately 14% growth in da Vinci procedure volume and approximately 31% growth in Ion procedure volume.",
+      "values": {
+        "growth": {
+          "value": 18,
+          "unit": "percent",
+          "display": "18",
+          "metric": "instruments-revenue.growth",
+          "role": "current"
+        },
+        "current": {
+          "value": 1.8,
+          "unit": "usd-billions",
+          "display": "1.80",
+          "metric": "instruments-revenue",
+          "role": "current"
+        }
+      }
+    },
+    {
+      "sourceKind": "filing-document",
+      "cik": "0001035267",
+      "accession": "0001035267-26-000067",
+      "form": "8-K EX-99.1",
+      "documentUrl": "https://www.sec.gov/Archives/edgar/data/1035267/000103526726000067/q326ex-991earningsrelease.htm",
+      "documentKey": "isrg-2026-q3-release",
+      "id": "E-procedure-outlook",
+      "topic": "procedure-outlook",
+      "section": "2026 Financial Outlook",
+      "period": {
+        "kind": "full-year-outlook",
+        "year": 2026
+      },
+      "role": "outlook",
+      "basis": "operating",
+      "excerpt": "Worldwide da Vinci procedure growth of approximately 14% to 15% in 2026.",
+      "values": {
+        "low": {
+          "value": 14,
+          "unit": "percent",
+          "display": "14",
+          "metric": "outlook.da-vinci-procedures.growth",
+          "role": "outlook-low"
+        },
+        "high": {
+          "value": 15,
+          "unit": "percent",
+          "display": "15",
+          "metric": "outlook.da-vinci-procedures.growth",
+          "role": "outlook-high"
+        }
+      }
+    },
+    {
+      "sourceKind": "filing-document",
+      "cik": "0001035267",
+      "accession": "0001035267-26-000067",
+      "form": "8-K EX-99.1",
+      "documentUrl": "https://www.sec.gov/Archives/edgar/data/1035267/000103526726000067/q326ex-991earningsrelease.htm",
+      "documentKey": "isrg-2026-q3-release",
+      "id": "E-settlement-charge",
+      "topic": "settlement-charge",
+      "section": "Q3 Highlights",
+      "period": {
+        "kind": "quarter",
+        "year": 2026,
+        "quarter": 3,
+        "start": "2026-07-01",
+        "end": "2026-09-30"
+      },
+      "role": "current",
+      "basis": "GAAP",
+      "excerpt": "Third quarter 2026 GAAP net income attributable to Intuitive Surgical, Inc. included a pre-tax charge of $450 million in connection with the settlement of previously disclosed antitrust class action litigation. The third quarter 2026 expense was $347 million, net of tax, or $0.99 per diluted share.",
+      "values": {
+        "preTaxCharge": {
+          "value": 450,
+          "unit": "usd-millions",
+          "display": "450",
+          "metric": "settlement.pre-tax-charge",
+          "role": "current"
+        },
+        "perShare": {
+          "value": 0.99,
+          "unit": "usd-per-diluted-share",
+          "display": "0.99",
+          "metric": "settlement.after-tax-per-share",
+          "role": "current"
+        }
+      }
+    },
+    {
+      "sourceKind": "filing-document",
+      "cik": "0001035267",
+      "accession": "0001035267-26-000067",
+      "form": "8-K EX-99.1",
+      "documentUrl": "https://www.sec.gov/Archives/edgar/data/1035267/000103526726000067/q326ex-991earningsrelease.htm",
+      "documentKey": "isrg-2026-q3-release",
+      "id": "E-settlement-approval",
+      "topic": "settlement-approval",
+      "section": "Q3 Financial Summary",
+      "period": {
+        "kind": "quarter",
+        "year": 2026,
+        "quarter": 3,
+        "start": "2026-07-01",
+        "end": "2026-09-30"
+      },
+      "role": "current",
+      "basis": "not-applicable",
+      "excerpt": "The settlement remains subject to preliminary and final Court approval, and there can be no assurance the Court will approve it or that individual class members will not object.",
+      "values": {}
+    },
+    {
+      "sourceKind": "filing-document",
+      "cik": "0001035267",
+      "accession": "0001035267-26-000067",
+      "form": "8-K EX-99.1",
+      "documentUrl": "https://www.sec.gov/Archives/edgar/data/1035267/000103526726000067/q326ex-991earningsrelease.htm",
+      "documentKey": "isrg-2026-q3-release",
+      "id": "E-non-gaap-reconciliation",
+      "topic": "non-gaap-reconciliation",
+      "section": "Q3 Financial Summary",
+      "period": {
+        "kind": "quarter",
+        "year": 2026,
+        "quarter": 3,
+        "start": "2026-07-01",
+        "end": "2026-09-30"
+      },
+      "role": "current",
+      "basis": "not-applicable",
+      "excerpt": "The non-GAAP* measures are described below and are reconciled to the corresponding GAAP measures at the end of this release.",
+      "values": {}
+    },
+    {
+      "id": "F-revenue-current",
+      "topic": "revenue-current",
+      "sourceKind": "company-facts",
+      "cik": "0001035267",
+      "accession": "0001035267-26-000071",
+      "form": "10-Q",
+      "documentUrl": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001035267.json",
+      "documentKey": "companyfacts",
+      "section": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax (USD)",
+      "period": {
+        "kind": "quarter",
+        "year": 2026,
+        "quarter": 3,
+        "start": "2026-07-01",
+        "end": "2026-09-30"
+      },
+      "role": "current",
+      "basis": "GAAP",
+      "excerpt": "{\"start\":\"2026-07-01\",\"end\":\"2026-09-30\",\"val\":3048700000,\"accn\":\"0001035267-26-000071\",\"fy\":2026,\"fp\":\"Q3\",\"form\":\"10-Q\",\"filed\":\"2026-10-21\",\"frame\":\"CY2026Q3\"}",
+      "values": {
+        "value": {
+          "value": 3048700000,
+          "unit": "usd",
+          "display": "3048700000",
+          "metric": "revenue",
+          "role": "current"
+        }
+      }
+    },
+    {
+      "id": "F-revenue-prior-year",
+      "topic": "revenue-prior-year",
+      "sourceKind": "company-facts",
+      "cik": "0001035267",
+      "accession": "0001035267-26-000071",
+      "form": "10-Q",
+      "documentUrl": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001035267.json",
+      "documentKey": "companyfacts",
+      "section": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax (USD)",
+      "period": {
+        "kind": "quarter",
+        "year": 2025,
+        "quarter": 3,
+        "start": "2025-07-01",
+        "end": "2025-09-30"
+      },
+      "role": "prior-year",
+      "basis": "GAAP",
+      "excerpt": "{\"start\":\"2025-07-01\",\"end\":\"2025-09-30\",\"val\":2505100000,\"accn\":\"0001035267-26-000071\",\"fy\":2026,\"fp\":\"Q3\",\"form\":\"10-Q\",\"filed\":\"2026-10-21\",\"frame\":\"CY2025Q3\"}",
+      "values": {
+        "value": {
+          "value": 2505100000,
+          "unit": "usd",
+          "display": "2505100000",
+          "metric": "revenue",
+          "role": "prior-year"
+        }
+      }
+    },
+    {
+      "id": "F-eps-current",
+      "topic": "eps-current",
+      "sourceKind": "company-facts",
+      "cik": "0001035267",
+      "accession": "0001035267-26-000071",
+      "form": "10-Q",
+      "documentUrl": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001035267.json",
+      "documentKey": "companyfacts",
+      "section": "us-gaap:EarningsPerShareDiluted (USD/shares)",
+      "period": {
+        "kind": "quarter",
+        "year": 2026,
+        "quarter": 3,
+        "start": "2026-07-01",
+        "end": "2026-09-30"
+      },
+      "role": "current",
+      "basis": "GAAP",
+      "excerpt": "{\"start\":\"2026-07-01\",\"end\":\"2026-09-30\",\"val\":1.49,\"accn\":\"0001035267-26-000071\",\"fy\":2026,\"fp\":\"Q3\",\"form\":\"10-Q\",\"filed\":\"2026-10-21\",\"frame\":\"CY2026Q3\"}",
+      "values": {
+        "value": {
+          "value": 1.49,
+          "unit": "usd-per-diluted-share",
+          "display": "1.49",
+          "metric": "eps.gaap",
+          "role": "current"
+        }
+      }
+    },
+    {
+      "id": "F-eps-prior-year",
+      "topic": "eps-prior-year",
+      "sourceKind": "company-facts",
+      "cik": "0001035267",
+      "accession": "0001035267-26-000071",
+      "form": "10-Q",
+      "documentUrl": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001035267.json",
+      "documentKey": "companyfacts",
+      "section": "us-gaap:EarningsPerShareDiluted (USD/shares)",
+      "period": {
+        "kind": "quarter",
+        "year": 2025,
+        "quarter": 3,
+        "start": "2025-07-01",
+        "end": "2025-09-30"
+      },
+      "role": "prior-year",
+      "basis": "GAAP",
+      "excerpt": "{\"start\":\"2025-07-01\",\"end\":\"2025-09-30\",\"val\":1.95,\"accn\":\"0001035267-26-000071\",\"fy\":2026,\"fp\":\"Q3\",\"form\":\"10-Q\",\"filed\":\"2026-10-21\",\"frame\":\"CY2025Q3\"}",
+      "values": {
+        "value": {
+          "value": 1.95,
+          "unit": "usd-per-diluted-share",
+          "display": "1.95",
+          "metric": "eps.gaap",
+          "role": "prior-year"
+        }
+      }
+    }
+  ],
+  "calculations": [
+    {
+      "id": "C-revenue-growth",
+      "kind": "growth-percent",
+      "metric": "revenue.growth",
+      "role": "current",
+      "description": "Revenue growth from the same quarter a year earlier, from Company Facts",
+      "inputs": [
+        {
+          "evidenceId": "F-revenue-current",
+          "valueKey": "value",
+          "value": 3048700000
+        },
+        {
+          "evidenceId": "F-revenue-prior-year",
+          "valueKey": "value",
+          "value": 2505100000
+        }
+      ],
+      "result": 0.21699732545606962,
+      "display": "22%",
+      "crossCheck": {
+        "evidenceId": "E-revenue",
+        "valueKey": "growth"
+      }
+    },
+    {
+      "id": "C-revenue-billions",
+      "kind": "millions-to-billions",
+      "metric": "revenue",
+      "role": "current",
+      "description": "Quarterly revenue in billions of dollars, rounded to two decimals, from Company Facts",
+      "inputs": [
+        {
+          "evidenceId": "F-revenue-current",
+          "valueKey": "value",
+          "value": 3048700000
+        }
+      ],
+      "result": 3.0487,
+      "display": "3.05",
+      "crossCheck": {
+        "evidenceId": "E-revenue",
+        "valueKey": "current"
+      }
+    }
+  ]
+}

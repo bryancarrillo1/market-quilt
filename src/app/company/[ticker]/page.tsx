@@ -1,53 +1,78 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { Suspense } from "react";
+import { BriefOrientation } from "@/components/BriefOrientation";
+import { CompanyLogo } from "@/components/CompanyLogo";
+import { ExploreBackLink, IdeaBackLink } from "@/components/IdeaBackLink";
+import { KeepBrowsing } from "@/components/KeepBrowsing";
 import { SaveControls } from "@/components/SaveControls";
 import { SourceLine } from "@/components/SourceLine";
 import { UnavailableField } from "@/components/UnavailableField";
-import { UseQuestionButton } from "@/components/UseQuestionButton";
-import { companies, getCategory, getCompany, isBriefReady } from "@/data/companies";
+import { getPublishedCompanies, getPublishedCompany, getSummaries } from "@/data/catalog";
+import { isBriefReady } from "@/data/companies";
+import { getSector } from "@/data/sectors";
+import { getTheme } from "@/data/themes";
 import { formatDate } from "@/lib/format";
 
 /**
- * The six briefs are prerendered from generateStaticParams. Any other ticker
+ * Published briefs are prerendered from generateStaticParams. Any other ticker
  * resolves from local data with no network wait, so a blocking render is fine.
+ * With Cache Components there is no `dynamicParams = false`: unlisted tickers
+ * still render, so the publishing gate lives in getPublishedCompany(), which
+ * returns nothing for drafts in production and sends them to not-found.
  */
 export const instant = false;
 
 export function generateStaticParams() {
-  return companies.map((company) => ({ ticker: company.ticker }));
+  return getPublishedCompanies().map((company) => ({ ticker: company.ticker }));
 }
 
 export async function generateMetadata({ params }: PageProps<"/company/[ticker]">): Promise<Metadata> {
   const { ticker } = await params;
-  const company = getCompany(decodeURIComponent(ticker));
+  const company = getPublishedCompany(decodeURIComponent(ticker));
   return { title: company ? `${company.name} (${company.ticker})` : "Company not found" };
 }
 
 export default async function BriefPage({ params }: PageProps<"/company/[ticker]">) {
   const { ticker: rawTicker } = await params;
   const ticker = decodeURIComponent(rawTicker);
-  const company = getCompany(ticker);
+  const company = getPublishedCompany(ticker);
   // Lowercase tickers are redirected to uppercase in src/proxy.ts before this renders.
   if (!company) notFound();
 
-  const category = getCategory(company.category);
+  const sector = getSector(company.sector);
   const ready = isBriefReady(company);
   const { howItMakesMoney, metric, update, risk, nextQuestion } = company;
+  const ideas = company.themes.flatMap((m) => {
+    const theme = getTheme(m.theme);
+    return theme ? [{ id: theme.id, label: theme.label, name: theme.name }] : [];
+  });
 
   return (
     <article className="brief">
-      <p className="back-link">
-        <Link href="/">
-          <span aria-hidden="true">← </span>Back to Explore
-        </Link>
-      </p>
+      <nav className="crumbs" aria-label="Back to browsing">
+        <Suspense fallback={<ExploreBackLink />}>
+          <IdeaBackLink ideas={ideas} />
+        </Suspense>
+        {sector && (
+          <p className="crumbs__sector">
+            <Link href={`/sectors/${sector.id}`}>
+              <span className="visually-hidden">Sector: </span>
+              {sector.name}
+            </Link>
+          </p>
+        )}
+      </nav>
 
       <header className="brief__header">
-        <p className="brief__eyebrow">{category?.name}</p>
-        <h1>
-          {company.name} <span className="ticker ticker--large">{company.ticker}</span>
-        </h1>
+        <div className="brief__identity">
+          <CompanyLogo ticker={company.ticker} name={company.name} size="lg" priority />
+          <h1>
+            {company.name} <span className="ticker ticker--large">{company.ticker}</span>
+          </h1>
+        </div>
+        <p className="brief__kind">{company.industry}</p>
         <p className="brief__oneliner">{company.oneLiner}</p>
         <p className="brief__freshness">
           <span className="badge">Editorial snapshot</span>{" "}
@@ -59,21 +84,19 @@ export default async function BriefPage({ params }: PageProps<"/company/[ticker]
             <>Not yet reviewed: brief in progress</>
           )}
         </p>
+        {ideas.length > 0 && (
+          <p className="brief__ideas">
+            {ideas.length === 1 ? "Part of the theme" : "Part of the themes"}{" "}
+            {ideas.map((idea, i) => (
+              <span key={idea.id}>
+                {i > 0 && " and "}
+                <a href="#ideas">{idea.name}</a>
+              </span>
+            ))}
+          </p>
+        )}
         <SaveControls ticker={company.ticker} name={company.name} />
       </header>
-
-      {nextQuestion.status === "verified" && (
-        <aside className="callout" aria-labelledby="callout-heading">
-          <h2 id="callout-heading" className="callout__heading">
-            Before you decide to buy, wait, or pass, find out:
-          </h2>
-          <p className="callout__question">{nextQuestion.question}</p>
-          <div className="question-actions">
-            <UseQuestionButton ticker={company.ticker} name={company.name} question={nextQuestion.question} />
-            <a href="#next-question">How to start answering it</a>
-          </div>
-        </aside>
-      )}
 
       {!ready && (
         <p className="notice-inline">
@@ -82,11 +105,41 @@ export default async function BriefPage({ params }: PageProps<"/company/[ticker]
         </p>
       )}
 
+      <BriefOrientation company={company} withRisk questionHref="#question-heading" />
+
+      <nav className="brief__more" aria-label="More in this brief">
+        <p className="brief__more-label">Go deeper, at your own pace:</p>
+        <ul>
+          <li>
+            <a href="#how-heading">More on how it makes money</a>
+          </li>
+          <li>
+            <a href="#metric-heading">A number to understand</a>
+          </li>
+          <li>
+            <a href="#update-heading">What changed</a>
+          </li>
+          <li>
+            <a href="#risk-heading">One risk</a>
+          </li>
+          <li>
+            <a href="#question-heading">A question this brief leaves open</a>
+          </li>
+          {ideas.length > 0 && (
+            <li>
+              <a href="#ideas">Keep browsing</a>
+            </li>
+          )}
+        </ul>
+      </nav>
+
       <section className="brief__section" aria-labelledby="how-heading">
-        <h2 id="how-heading">How it makes money</h2>
+        <h2 id="how-heading" tabIndex={-1}>
+          More on how it makes money
+        </h2>
         {howItMakesMoney.status === "verified" ? (
           <>
-            {howItMakesMoney.paragraphs.map((paragraph) => (
+            {howItMakesMoney.paragraphs.slice(1).map((paragraph) => (
               <p key={paragraph}>{paragraph}</p>
             ))}
             {howItMakesMoney.terms.length > 0 && (
@@ -107,12 +160,11 @@ export default async function BriefPage({ params }: PageProps<"/company/[ticker]
       </section>
 
       <section className="brief__section" aria-labelledby="metric-heading">
-        <h2 id="metric-heading">A number to understand</h2>
+        <h2 id="metric-heading" tabIndex={-1}>
+          A number to understand
+        </h2>
         {metric.status === "verified" ? (
           <>
-            <p className="metric__headline" data-testid="metric-headline">
-              {metric.headline}
-            </p>
             <p>
               <strong>What this number means:</strong> {metric.howToRead}
             </p>
@@ -125,6 +177,10 @@ export default async function BriefPage({ params }: PageProps<"/company/[ticker]
                 <div>
                   <dt>Exact measure</dt>
                   <dd>{metric.name}</dd>
+                </div>
+                <div>
+                  <dt>Value</dt>
+                  <dd>{metric.value}</dd>
                 </div>
                 <div>
                   <dt>Units</dt>
@@ -150,14 +206,14 @@ export default async function BriefPage({ params }: PageProps<"/company/[ticker]
       </section>
 
       <section className="brief__section" aria-labelledby="update-heading">
-        <h2 id="update-heading">What changed</h2>
+        <h2 id="update-heading" tabIndex={-1}>
+          What changed
+        </h2>
         {update.status === "verified" ? (
           <>
             <p className="update__date">
-              <time dateTime={update.publishedDate}>{formatDate(update.publishedDate)}</time>
+              <time dateTime={update.publishedDate}>{formatDate(update.publishedDate)}</time> · {update.headline}
             </p>
-            <h3>{update.headline}</h3>
-            <p>{update.whatHappened}</p>
             <p>
               <strong>Why look closer:</strong> {update.whyInvestigate}
             </p>
@@ -172,7 +228,9 @@ export default async function BriefPage({ params }: PageProps<"/company/[ticker]
       </section>
 
       <section className="brief__section" aria-labelledby="risk-heading">
-        <h2 id="risk-heading">One risk</h2>
+        <h2 id="risk-heading" tabIndex={-1}>
+          One risk
+        </h2>
         {risk.status === "verified" ? (
           <>
             <p>{risk.summary}</p>
@@ -186,36 +244,31 @@ export default async function BriefPage({ params }: PageProps<"/company/[ticker]
         )}
       </section>
 
-      <section className="brief__section brief__section--question" aria-labelledby="next-question">
-        <h2 id="next-question" tabIndex={-1}>
-          Your next question
+      <section className="brief__section" aria-labelledby="question-heading">
+        <h2 id="question-heading" tabIndex={-1}>
+          A question this brief leaves open
         </h2>
         {nextQuestion.status === "verified" ? (
           <>
             <p className="question">{nextQuestion.question}</p>
-            <div className="question-actions">
-              <UseQuestionButton ticker={company.ticker} name={company.name} question={nextQuestion.question} />
-            </div>
             <p>
-              <strong>How to start:</strong> {nextQuestion.howToStart}
+              <strong>Where the answer is disclosed:</strong> {nextQuestion.howToStart}
             </p>
             <SourceLine source={nextQuestion.startHere} label="Start here" />
             {nextQuestion.conceptQuestion && (
               <div className="concept" data-testid="concept-question">
-                <p className="concept__label">Optional: go a step further</p>
+                <p className="concept__label">A concept this touches on</p>
                 <p>{nextQuestion.conceptQuestion.question}</p>
                 <p className="concept__lookup">Concept to look up: {nextQuestion.conceptQuestion.concept}</p>
               </div>
             )}
-            <p className="pass-note">
-              If you can&rsquo;t answer this, or the answer doesn&rsquo;t convince you, passing or waiting is a
-              reasonable decision. Write down why on your shortlist so you remember.
-            </p>
           </>
         ) : (
           <UnavailableField field={nextQuestion} />
         )}
       </section>
+
+      <KeepBrowsing company={company} published={getSummaries()} />
     </article>
   );
 }

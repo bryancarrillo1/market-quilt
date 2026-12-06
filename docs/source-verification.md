@@ -4,7 +4,9 @@ Each figure and factual claim shown on a brief is checked against the primary so
 
 Interpretive sentences ("why it matters", "why look closer", the next question) are editorial. They are marked *editorial* below, and the facts they rely on are checked.
 
-**How documents were retrieved (AAPL, MSFT, WMT, V, MA, reviewed 2026-11-30).** Filing lists came from EDGAR's `data.sec.gov/submissions` API. Each 10-K, 10-Q and earnings-release exhibit was downloaded from `www.sec.gov/Archives` (SEC asks for a declared User-Agent, which the repo owner supplied locally), converted to text, and searched directly. Earnings releases are cited by their EDGAR Exhibit 99.1 copy, the release exactly as the company furnished it to the SEC. Investor-relations pages often block automated fetches, and the EDGAR copy is the same document. Publication dates are the release dateline or the EDGAR filing date, and they're separate from each brief's `lastReviewed`.
+Explore cards add two kinds of claim, logged the same way: a **card hook** ("What stands out", shown on home and sector cards) and **theme memberships** ("Why it's here", shown on theme pages and on the brief with the source). Each membership must support the theme's published inclusion rule (`src/data/themes.ts`). The six Phase 1 companies' hooks and memberships are logged in [Explore cards and themes: Phase 1 companies](#explore-cards-and-themes-phase-1-companies) at the end; the three new companies' are in their own sections.
+
+**How documents were retrieved (AAPL, MSFT, WMT, V, MA, reviewed 2026-11-30; MCD, ISRG, ADP and the Explore card and theme claims, reviewed 2026-12-03).** Filing lists came from EDGAR's `data.sec.gov/submissions` API. Each 10-K, 10-Q and earnings-release exhibit was downloaded from `www.sec.gov/Archives` (SEC asks for a declared User-Agent, which the repo owner supplied locally), converted to text, and searched directly. Earnings releases are cited by their EDGAR Exhibit 99.1 copy, the release exactly as the company furnished it to the SEC. Investor-relations pages often block automated fetches, and the EDGAR copy is the same document. Publication dates are the release dateline or the EDGAR filing date, and they're separate from each brief's `lastReviewed`.
 
 ---
 
@@ -355,3 +357,217 @@ Things to keep in mind:
 - The risk comes from the 2025 10-K (filed February 2026). The Q3 10-Q doesn't update the risk factors; it points back to the 10-K. Mastercard's 2026 10-K will replace it.
 - The card one-liner gained "and sells services such as security, data insights and processing", because value-added services are about 41% of net revenue.
 
+
+---
+
+## MCD: McDonald's
+
+**Reviewed:** 2026-12-03 (`lastReviewed` in `mcd.ts`)
+
+### Documents
+
+| ID | Document | URL | Published | How it was checked |
+|---|---|---|---|---|
+| 10-K | McDonald's Corporation Form 10-K, fiscal year ended December 31, 2025 | https://www.sec.gov/Archives/edgar/data/63908/000006390826000035/mcd-20251231.htm | Filed 2026-02-24 (EDGAR submissions index) | Downloaded the full filing from EDGAR and searched the text directly |
+| 10-Q | McDonald's Corporation Form 10-Q, quarter ended September 30, 2026 | https://www.sec.gov/Archives/edgar/data/63908/000006390826000083/mcd-20260930.htm | Filed 2026-11-06 (EDGAR submissions index) | Downloaded the full filing from EDGAR and searched the text directly. Used only to confirm that a 10-K statement is repeated quarterly; the brief doesn't cite it |
+| Q3 | "McDonald's Reports Third Quarter 2026 Results" (Exhibit 99.1 to Form 8-K) | https://www.sec.gov/Archives/edgar/data/63908/000006390826000080/exhibit991-9302026.htm | 2026-11-04 (release dated "11/4/2026"; 8-K filed 2026-11-04) | Downloaded the exhibit from EDGAR and read it in full |
+
+### Claims
+
+| Field | Shown on the brief | Source · location | Supporting text (excerpt) | Result |
+|---|---|---|---|---|
+| Card one-liner (Explore) | Franchises about 95% of its more than 45,000 restaurants to independent owners and runs the rest itself | 10-K · Item 1, Description of the Business | "The Company franchises and owns and operates McDonald’s restaurants … Of the 45,356 McDonald's restaurants at year-end 2025, approximately 95% were franchised." | ✅ |
+| Card hook (Explore) | Franchised restaurants brought in about 62% of 2025 revenue but about 90% of restaurant margin dollars | 10-K · Item 7, Revenues; Restaurant Margins | "Total … $ 16,548" (franchised revenues); "Total Revenues $ 26,885"; "Franchised margins represented approximately 90% of restaurant margin dollars." | ✅ Calculation: 16,548 ÷ 26,885 = 61.6% |
+| Theme: How companies earn repeat revenue | Franchisees pay rent and royalties based on a percent of their sales, under agreements that generally run 20 years | 10-K · Item 1, Description of the Business; Conventional Franchise | "Conventional franchisees contribute to the Company’s revenue, primarily through the payment of rent and royalties based upon a percent of sales, with specified minimum rent payments"; "These fees … are stipulated in franchise/license agreements that generally have 20-year terms." | ✅ Meets the rule: long-term contracts that are a material source of revenue ($16.5B of $26.9B) |
+| How it makes money | Primarily a franchisor; 45,356 restaurants, about 95% franchised | 10-K · Item 1 | "The Company is primarily a franchisor"; "Of the 45,356 McDonald's restaurants at year-end 2025, approximately 95% were franchised." | ✅ |
+| How it makes money | Franchisees pay for equipment, signs, seating and décor and run restaurants day to day; McDonald's generally owns or leases the land and building | 10-K · Item 1, Conventional Franchise; Item 1A | "the Company generally owns or secures a long-term lease on the land and building for the restaurant location and the franchisee pays for equipment, signs, seating and décor"; "Our franchisees manage their businesses independently and therefore are responsible for the day-to-day operation of their restaurants." | ✅ |
+| How it makes money | Rent and royalties based on a percent of sales, with minimum rent, under agreements that generally run 20 years | 10-K · Item 1; Item 7, Revenues | "Revenues from conventional franchised restaurants include rent and royalties based on a percent of sales with minimum rent payments, and initial fees"; "generally have 20-year terms" | ✅ |
+| How it makes money | Franchise fees $16.5 billion of $26.9 billion revenue in 2025 | 10-K · Item 7, Revenues table | "Total $ 16,548" (Franchised revenues); "Total Revenues $ 26,885" | ✅ Rounded |
+| How it makes money | Franchisees' sales aren't McDonald's revenue but are the base for its fees | 10-K · Item 7 | "Franchised sales are not recorded as revenues by the Company, but are the basis on which the Company calculates and records franchised revenues" | ✅ |
+| How it makes money | Company-operated sales $9.7 billion in 2025 | 10-K · Item 7, Revenues table | "Company-owned and operated sales: … Total $ 9,690"; "Total Other revenues $ 647" | ✅ "Most of the rest": 9,690 of the remaining 10,337 |
+| How it makes money | Company-run restaurants carry food, paper and labor costs; franchising produced about 90% of restaurant margin dollars | 10-K · Item 7, Restaurant Margins | "Company-owned and operated restaurant margins are measured as sales … less costs for food & paper, payroll & employee benefits and occupancy & other operating expenses"; "Franchised margins represented approximately 90% of restaurant margin dollars." | ✅ |
+| Term: Restaurant margin | Definitions for franchised and company-run restaurants | 10-K · Item 7, Restaurant Margins | "Franchised restaurant margins are measured as revenues from franchised restaurants less franchised restaurant occupancy costs. Franchised restaurant occupancy costs include lease expense and depreciation" | ✅ |
+| Metric: name | "Systemwide sales increase (Total Company)" | Q3 · highlights | "Systemwide sales increased 4% (4% in constant currencies)." | ✅ "(Total Company)" is the row label in the 10-Q Systemwide sales table |
+| Metric: value / headline | 4%, to more than $38 billion | Q3 · highlights | "Global Systemwide sales* increased 4% to over $38 billion for the quarter" | ✅ |
+| Metric: period | Three months ended September 30, 2026 | Q3 · dateline paragraph | "results for the third quarter ended September 30, 2026" | ✅ |
+| Metric: units | Percent change from a year earlier; also 4% excluding currency | Q3 · highlights | "increased 4% (4% in constant currencies)" | ✅ |
+| Metric: what this number means | Sales at every McDonald's, franchised or not; not revenue but the base for rent and royalties | Q3 · definitions | "Systemwide sales include sales at all restaurants, whether owned and operated by the Company or by franchisees … While franchised sales are not recorded as revenues by the Company … these sales are the basis on which the Company calculates and records franchised revenues" | ✅ |
+| Metric: context | Global comparable sales +1.5%; U.S. −0.2%; comparable sales count restaurants open at least 13 months and exclude currency | Q3 · Comparable sales table; definitions | "Global comparable sales increased 1.5%: •U.S. decreased 0.2%"; "in operation at least thirteen months … Comparable sales exclude the impact of currency translation" | ✅ |
+| Metric: why it matters | Franchised revenue is calculated from franchisees' sales; newer restaurants are in Systemwide sales but not comparable sales | Q3 · definitions | Definitions above | ✅ Facts checked; "drives most of McDonald's revenue" follows from franchised revenue being 62% of 2025 revenue (10-K). The interpretation is *editorial* |
+| What changed: date | Nov 4, 2026 | Q3 · header | "11/4/2026" | ✅ |
+| What changed | Revenue +1% to $7.2 billion; operating income +7%; diluted EPS +10% to $3.51; franchised revenue +3%; company-run sales −3% | Q3 · key metrics; statement of income | "Revenues $ 7,157 … 7,078 … 1 %"; "Operating income 3,595 … 3,357 … 7"; "Earnings per share-diluted $ 3.51 … $ 3.18 … 10 %"; "Revenues from franchised restaurants $ 4,487 $ 4,363 … 3 %"; "Sales by Company-owned and operated restaurants 2,480 2,563 (83) (3)" | ✅ |
+| What changed: why look closer | Growth driven mainly by higher Other operating income and franchised margins; Other operating income $139 million vs $37 million | Q3 · key metrics; statement of income | "results … were primarily driven by higher Other operating income and higher sales-driven Franchised margins"; "Other operating (income) expense, net (139) (37)" | ✅ The advice is *editorial* |
+| Risk: heading | "Our franchise business model presents a number of risks." | 10-K · Item 1A, Operations | Verbatim heading | ✅ Repeated unchanged in the Q3 10-Q risk factors |
+| Risk | Franchised revenue depends on franchisees growing sales; worse trends could hurt results, possibly materially; relies on franchisees to invest, which depends on financing | 10-K · Item 1A | "The revenues we realize from franchised restaurants are largely dependent on the ability of our franchisees to grow their sales … If franchisee sales trends worsen … our financial results could be negatively affected, which may be material"; "dependent in large part on the availability to them of funding at reasonable interest rates" | ✅ |
+| Next question | "How much of McDonald's restaurant margin comes from franchisees' rent and royalties rather than its own restaurants, and is that share changing?" | — | — | *Editorial* |
+| Next question: how to start | 2025 franchised margins $13.9 billion, company-operated $1.4 billion; about 90%; about 84 and 15 cents per revenue dollar | 10-K · Item 7, Restaurant Margins | "Franchised: … Total $ 13,930"; "Company-owned and operated: … Total $ 1,422" | ✅ Calculations: 13,930 ÷ 16,548 = 84.2%; 1,422 ÷ 9,690 = 14.7% |
+| Next question: how to start | The ~90% share is repeated quarterly; inflationary cost pressures at U.S. company-run restaurants | 10-K · Item 7; 10-Q · Item 2 | 10-K: "Company-owned and operated margins reflected the impact of ongoing inflationary cost pressures in the U.S."; 10-Q: "Franchised margins represented approximately 90% of restaurant margin dollars." | ✅ |
+| Next question: publicly answerable? | Yes. The restaurant margins table and its explanations are in every 10-K and 10-Q MD&A | — | — | ✅ |
+| Next question / concept | Operating margin 46.1% in 2025 (concept: operating margin) | 10-K · Item 7, 2025 Financial Performance | "Operating margin, defined as operating income as a percent of total revenues, increased from 45.2% in 2024 to 46.1% in 2025." | ✅ The comparison is *editorial* |
+
+### Open gaps: MCD
+
+None. Every McDonald's figure and factual claim was found in the cited document.
+
+Things to keep in mind:
+- The metric and update come from the Q3 2026 release. McDonald's fourth-quarter release (early 2027) and 2026 10-K will replace them.
+
+---
+
+## ISRG: Intuitive Surgical
+
+**Reviewed:** 2026-12-03 (`lastReviewed` in `isrg.ts`)
+
+### Documents
+
+| ID | Document | URL | Published | How it was checked |
+|---|---|---|---|---|
+| 10-K | Intuitive Surgical, Inc. Form 10-K, fiscal year ended December 31, 2025 | https://www.sec.gov/Archives/edgar/data/1035267/000103526726000010/isrg-20251231.htm | Filed 2026-02-03 (EDGAR submissions index) | Downloaded the full filing from EDGAR and searched the text directly |
+| Q3 | "Intuitive Announces Third Quarter Earnings" (Exhibit 99.1 to Form 8-K) | https://www.sec.gov/Archives/edgar/data/1035267/000103526726000067/q326ex-991earningsrelease.htm | 2026-10-20 (dateline "SUNNYVALE, CALIF., October 20, 2026") | Downloaded the exhibit from EDGAR and read it in full |
+
+The Q3 10-Q (filed 2026-10-21) was downloaded too. It gives the da Vinci price range as $0.6–3.1 million; the brief uses the 10-K's $0.7–3.1 million because the paragraph cites the 10-K.
+
+### Claims
+
+| Field | Shown on the brief | Source · location | Supporting text (excerpt) | Result |
+|---|---|---|---|---|
+| Card one-liner (Explore) | Makes the da Vinci surgical robot and the Ion lung-biopsy system, and sells hospitals the instruments and service to keep using them | 10-K · Item 1; Item 7, Revenue | "the Ion endoluminal system … for which the first cleared indication is minimally invasive biopsies in the lung"; instruments and accessories and service revenue lines | ✅ |
+| Card hook (Explore) | About 3.2 million da Vinci procedures in 2025, about 18% more than 2024 | 10-K · Item 7, procedures table | "Total Procedures 3,153 … 2,683 … 18 %" (thousands) | ✅ Rounded |
+| Theme: How companies earn repeat revenue | Instruments wear out or expire; service and leases; recurring revenue 84% of 2025 revenue | 10-K · Item 7, Revenue; Recurring Revenue | "Our instruments and accessories have limited lives and will either expire or wear out as they are used in surgery, at which point they need to be replaced"; "Recurring revenue represents the revenue recognized from instruments and accessories, service, and operating lease arrangements"; "% of Total revenue 84%" | ✅ Meets the rule: a consumable and service contracts as a material source of revenue |
+| How it makes money | Da Vinci for minimally invasive operations such as hernia repair, gallbladder removal and prostate cancer surgery; Ion first cleared for lung biopsies | 10-K · Item 1; Item 7 | "da Vinci surgical systems, which are designed to enable a wide range of surgical procedures … using a minimally invasive approach"; procedure examples "cholecystectomy, hernia repair"; "In the U.S., da Vinci is the standard of care for the surgical treatment of prostate cancer" | ✅ "Gallbladder removal" is the plain name for cholecystectomy |
+| How it makes money | Da Vinci generally sells for $0.7–3.1 million; hospitals can lease | 10-K · Item 7, Revenue | "The da Vinci surgical system generally sells for between $0.7 million and $3.1 million (generally inclusive of one year of service)"; "fixed-payment or usage-based operating lease arrangements" | ✅ |
+| How it makes money | Roughly $900–3,700 of instruments and accessories revenue per procedure | 10-K · Item 7, Revenue | "We generally earn between $900 and $3,700 of instruments and accessories revenue per surgical procedure performed" | ✅ |
+| How it makes money | Recurring revenue $8.5 billion, 84% of $10.1 billion; remaining $1.6 billion mostly up-front system sales | 10-K · Item 7, Revenue; Recurring Revenue | "Total recurring revenue $ 8,465.3"; "Total revenue $ 10,064.7"; "We recognize up-front revenue from the placement of da Vinci surgical systems through sales or sales-type lease arrangements" | ✅ Calculation: 10,064.7 − 8,465.3 = 1,599.4. Systems revenue ($2,473.7M) includes $874M of operating lease revenue, which is counted as recurring |
+| Term: Operating lease | Some leases charge by use | 10-K · Item 7 | "variable lease revenue related to usage-based arrangements" | ✅ |
+| Metric: name | "Worldwide procedures (da Vinci and Ion combined), growth" | Q3 · Q3 Highlights | "Worldwide procedures (da Vinci and Ion combined) grew approximately 15% compared with the third quarter of 2025." | ✅ |
+| Metric: value / period | About 15%, quarter ended September 30, 2026 | Q3 · Q3 Highlights; dateline | Same; "the quarter ended September 30, 2026" | ✅ |
+| Metric: context | Da Vinci about 14%; Ion about 31% | Q3 · Q3 Highlights | "Da Vinci procedures grew approximately 14%, and Ion procedures grew approximately 31%." | ✅ |
+| Metric: what this number means | Counts procedures, not revenue; each uses instruments and accessories | 10-K · Item 7 | "Instruments and accessories are also used with our Ion endoluminal system"; limited-life excerpt above | ✅ The explanation is *editorial* |
+| Metric: why it matters | I&A revenue +18% to $1.80 billion, primarily from procedure growth; 2026 outlook 14–15% da Vinci procedure growth | Q3 · Q3 Financial Summary; 2026 Financial Outlook | "instruments and accessories revenue increased by 18% to $1.80 billion … primarily driven by approximately 14% growth in da Vinci procedure volume and approximately 31% growth in Ion procedure volume"; "Worldwide da Vinci procedure growth of approximately 14% to 15% in 2026" | ✅ |
+| What changed: date | Oct 20, 2026 | Q3 · dateline | "SUNNYVALE, CALIF., October 20, 2026" | ✅ |
+| What changed | Revenue +22% to $3.05 billion; 546 da Vinci placements vs 427; GAAP EPS $1.49 vs $1.95 | Q3 · Q3 Highlights | "Third quarter 2026 revenue of $3.05 billion increased 22%"; "The Company placed 546 da Vinci surgical systems, compared with 427"; "$523 million, or $1.49 per diluted share, compared with $704 million, or $1.95 per diluted share" | ✅ |
+| What changed: why look closer | $450 million antitrust settlement charge, $0.99 per share after tax, subject to court approval; non-GAAP EPS $3.00 vs $2.40; agreed injunctive relief | Q3 · Q3 Highlights; Q3 Financial Summary | "included a pre-tax charge of $450 million in connection with the settlement of previously disclosed antitrust class action litigation … $347 million, net of tax, or $0.99 per diluted share"; "$3.00 per diluted share, compared with … $2.40"; "a one-time payment of $450 million and mutually agreed injunctive relief … subject to preliminary and final Court approval" | ✅ The advice is *editorial*. Without the charge, GAAP EPS would have been above the prior year (1.49 + 0.99 = 2.48 vs 1.95) |
+| Risk: heading | "Our commercial landscape is highly competitive, and customers may choose our competitors’ products or services or may not accept robotic-assisted medical procedures, which could result in reduced revenue and loss of customers." | 10-K · Item 1A, Risks Relating to Our Business | Verbatim heading | ✅ The filing prints the heading in all capitals; the brief shows it in sentence case with the wording unchanged |
+| Risk | Competes with open and laparoscopic surgery, drugs and other treatments; robotic competitors including Johnson & Johnson and Medtronic; China; weight-loss drugs reduced bariatric procedures; third-party service providers | 10-K · Item 1A | "competitive treatment options include open surgery, conventional MIS (laparoscopy), drug therapies"; list includes "Johnson & Johnson … Medtronic plc"; "we expect increasing competition within China"; "The availability and effectiveness of weight loss drugs have reduced the number of bariatric procedures performed, including those … using our da Vinci surgical system"; "third-party service providers … may emerge and compete with us on price or offerings" | ✅ |
+| Next question | "Is Intuitive's instruments-and-accessories revenue growing faster or slower than the number of procedures, and why?" | — | — | *Editorial* |
+| Next question: how to start | 2025: I&A +19%, da Vinci procedures ~18%, Ion ~51%, unfavorable mix as a partial offset; Q3 2026: I&A +18% vs ~14% and ~31% | 10-K · Item 7, Product Revenue; Q3 | "Instruments and accessories revenue increased by 19% … primarily driven by approximately 18% higher da Vinci procedure volume, approximately 51% higher Ion procedure volume … partially offset by an unfavorable procedure mix"; Q3 excerpt above | ✅ |
+| Next question: publicly answerable? | Yes. Each release gives procedure growth and I&A revenue; the 10-K explains revenue per procedure | — | — | ✅ |
+| Next question / concept | 291 of 546 placements under operating leases (concept: revenue recognition for sales vs. leases) | Q3 · Q3 Financial Summary; 10-K · Item 7 | "The third quarter 2026 da Vinci surgical system placements included 291 systems placed under operating lease arrangements"; up-front vs over-time recognition excerpt above | ✅ |
+
+### Open gaps: ISRG
+
+None. Every Intuitive Surgical figure and factual claim was found in the cited document.
+
+Things to keep in mind:
+- The antitrust settlement still needs court approval. Intuitive's fourth-quarter release (January 2027) and 2026 10-K will replace the update and the metric.
+
+---
+
+## ADP: ADP (Automatic Data Processing)
+
+**Reviewed:** 2026-12-03 (`lastReviewed` in `adp.ts`)
+
+### Documents
+
+| ID | Document | URL | Published | How it was checked |
+|---|---|---|---|---|
+| 10-K | Automatic Data Processing, Inc. Form 10-K, fiscal year ended June 30, 2026 | https://www.sec.gov/Archives/edgar/data/8670/000000867026000030/adp-20260630.htm | Filed 2026-08-05 (EDGAR submissions index) | Downloaded the full filing from EDGAR and searched the text directly |
+| 10-Q | Automatic Data Processing, Inc. Form 10-Q, quarter ended September 30, 2026 | https://www.sec.gov/Archives/edgar/data/8670/000000867026000044/adp-20260930.htm | Filed 2026-10-30 (EDGAR submissions index) | Downloaded the full filing from EDGAR and searched the text directly |
+| Q1 | "ADP Reports First Quarter Fiscal 2027 Results" (Exhibit 99 to Form 8-K) | https://www.sec.gov/Archives/edgar/data/8670/000000867026000033/q1fy27exhibit99.htm | 2026-10-28 (dateline "ROSELAND, N.J. – October 28, 2026") | Downloaded the exhibit from EDGAR and read it in full |
+
+### Claims
+
+| Field | Shown on the brief | Source · location | Supporting text (excerpt) | Result |
+|---|---|---|---|---|
+| Card one-liner (Explore) | Payroll, payroll-tax filing and HR services for more than 1.1 million employers; pays about one in six U.S. workers | 10-K · Item 1 | "We provide services to more than 1.1 million clients"; "We pay approximately 26 million (approximately 1 out of every 6) workers in the United States"; "we prepare and file federal, state and local payroll tax returns" | ✅ |
+| Card hook (Explore) | Holds clients' payroll and tax money, about $40 billion on average in fiscal 2026, and earns interest | 10-K · Item 7, Total Revenues | "an increase in our average client funds balances of 7.4% to $40.4 billion in fiscal 2026"; "interest on funds held for clients of $1,354.8 million" | ✅ |
+| Theme: Businesses behind other businesses | Paying clients are employers, from one-person businesses to large enterprises; no client above 2% of revenue | 10-K · Item 1, Reportable Segments; Clients and Client Contracts | "serves clients ranging from single-employee small businesses to large enterprises"; "no single client or group of affiliated clients accounted for revenues in excess of 2% of our annual consolidated revenues" | ✅ Meets the rule: revenue comes from client fees and from interest on client funds, and the clients are employers |
+| Theme: How companies earn repeat revenue | Long-term relationships give recurring revenue; Employer Services clients stay about 13 years | 10-K · Item 1, Clients and Client Contracts | "Our business is typically characterized by long-term client relationships that result in recurring revenue … our client retention is estimated at approximately 13 years in Employer Services" | ✅ A distinct reason from the other membership (who pays vs. how often) |
+| How it makes money | Paychecks, pay statements, U.S. payroll tax filing; benefits, time, HR and recruiting tools; 1.1 million clients; 26 million U.S. workers | 10-K · Item 1, Payroll Services; Products and Solutions | "including the preparation of employee paychecks, pay statements"; Benefits Administration, Workforce Management (time and attendance), Human Resources Management and Talent Management (applicant tracking) headings | ✅ |
+| How it makes money | Fees, often a fixed fee per transaction such as per employee paid | 10-K · Note 1, Revenue Recognition | "Revenues are primarily attributable to fees for providing services (e.g., Employer Services' payroll processing fees) … The Company enters into agreements for a fixed fee per transaction (e.g., number of payees)." | ✅ |
+| How it makes money | PEO co-employs workers and provides benefits and workers' compensation; PEO revenue $7.1 billion of $21.9 billion, including $4.6 billion of zero-margin pass-throughs | 10-K · Item 1, Reportable Segments; Item 7, PEO Services | "comprehensive employee benefits, and a risk management, safety, and workers’ compensation program as part of a co-employment arrangement"; "PEO revenues (A) 7,115.8"; "TOTAL REVENUES 21,947.4"; "Less: PEO zero-margin benefits pass-throughs 4,607.3" | ✅ Rounded |
+| How it makes money | Interest on client funds $1.35 billion in fiscal 2026, about 6% of revenue | 10-K · Item 7 | "Total revenues for fiscal 2026 include interest on funds held for clients of $1,354.8 million" | ✅ Calculation: 1,354.8 ÷ 21,947.4 = 6.2% |
+| Term: Fiscal 2026 | Year ended June 30, 2026 | 10-K · cover | "For the fiscal year ended June 30, 2026" | ✅ |
+| Metric: name / definition | "United States pays per control": approximate growth in employees on clients' processed U.S. payrolls, same-store basis, subset of Employer Services clients | 10-Q · Item 2, Executive Overview | "Our United States pays per control metric, which represents the approximate growth in the number of employees on ADP clients' processed payrolls in the United States when measured on a same-store-sales basis for a subset of Employer Services clients ranging from small to large businesses, grew 2% for the three months ended September 30, 2026" | ✅ |
+| Metric: value / period | 2%, three months ended September 30, 2026 | 10-Q · Item 2 | Same | ✅ |
+| Metric: what this number means | Hiring at existing clients; many clients are charged per employee paid | 10-K · Note 1 | "fixed fee per transaction (e.g., number of payees)" | ✅ The explanation is *editorial* |
+| Metric: why it matters | Listed as a reason Employer Services revenue rose, alongside new business, retention, pricing and client funds interest | 10-Q · Item 2, Employer Services | "Employer Services' revenues increased … due to new business started from new business bookings, strong client retention, an increase in pricing, an increase in interest earned on funds held for clients of $42.1 million, and an increase in our pays per control … of 2%." | ✅ The point about the job market is *editorial*, consistent with the 10-K risk on employment levels |
+| What changed: date | Oct 28, 2026 | Q1 · dateline | "ROSELAND, N.J. – October 28, 2026" | ✅ |
+| What changed | Revenue +6% to $5.5 billion; diluted EPS +14% to $2.83; raised guidance; revenue growth about 6% | Q1 · highlights; Fiscal 2027 Outlook | "Revenues increased 6% compared to last year's first quarter to $5.5 billion"; "Diluted earnings per share ("EPS") increased 14% to $2.83"; "Raising full year guidance for revenue and adjusted diluted EPS growth"; "Revenue growth of about 6%" | ✅ |
+| What changed: why look closer | Client funds interest +15% to $329 million; balances +6%; yield 3.6%; outlook $1.59–1.61 billion based on futures and yield curves | Q1 · Interest on Funds Held for Clients; Client Funds outlook | "Interest on funds held for clients increased 15% to $329 million"; "Average client funds balances increased 6% to $36.9 billion"; "increased 30 basis points to 3.6%"; "The interest assumptions in our outlook are based on Fed Funds futures contracts and various forward yield curves"; "Interest on funds held for clients of $1.59 to $1.61 billion" | ✅ The advice is *editorial* |
+| Risk: heading | "Political, economic and social factors may materially adversely affect our business and financial results" | 10-K · Item 1A, Business and Industry Risks | Verbatim heading (no closing period in the filing) | ✅ 10-Q Part II, Item 1A: "There have been no material changes in our risk factors" |
+| Risk | Slowdown, employment levels (including AI), interest rates or inflation could hurt; clients may cut spending or renegotiate; shrinking client funds could force sales with losses and less interest income | 10-K · Item 1A | "A slowdown in the economy or other negative changes, including in employment levels (as a result of AI or otherwise), the level of interest rates or the level of inflation, may have a negative impact on our businesses"; "Clients may react to worsening conditions by reducing their spending on HCM services or renegotiating their contracts"; "When there is a reduction in employment levels … A sale of such available-for-sale securities may result in the recognition of losses and reduce the interest income earned on funds held for clients" | ✅ |
+| Next question | "How much of ADP's growth comes from interest on clients' funds, and how would lower interest rates change it?" | — | — | *Editorial* |
+| Next question: how to start | Fiscal 2026: $1.35 billion of $21.9 billion; +$166 million; balances +7.4% to $40.4 billion; rate 3.4%; 25 bp ≈ $21 million pre-tax over 12 months | 10-K · Item 7; Item 7A | "an increase in interest on funds held for clients of $165.7 million"; "average interest rate earned to 3.4% in fiscal 2026"; "A hypothetical change in both short-term interest rates … and intermediate-term interest rates of 25 basis points … would result in approximately an $21.0 million impact to earnings before income taxes over the ensuing twelve-month period" | ✅ |
+| Next question: publicly answerable? | Yes. Each release reports client funds interest, balances and yield; the 10-K gives rate sensitivity | — | — | ✅ |
+| Next question / concept | Interest on money held before paying it out (concept: float) | — | — | *Editorial*, no figures |
+
+### Open gaps: ADP
+
+None. Every ADP figure and factual claim was found in the cited document.
+
+Things to keep in mind:
+- ADP's fiscal year ends June 30. Its second-quarter fiscal 2027 release (late January 2027) will replace the update; the metric comes from the Q1 10-Q.
+
+---
+
+## Explore cards and themes: Phase 1 companies
+
+**Reviewed:** 2026-12-03. Each card hook and theme membership for the six Phase 1 companies restates or computes from a document already listed in that company's section above. The Mastercard 2025 10-K, the Microsoft 10-Q and the Visa 10-K were downloaded again from EDGAR on 2026-12-03 to check the membership excerpts.
+
+| Company · field | Shown on Explore | Source · location | Supporting text (excerpt) | Result |
+|---|---|---|---|---|
+| AAPL · Card hook | Services about a quarter of fiscal 2026 net sales, about 40% of gross margin | 10-K · Item 7 (logged under AAPL) | "Services (1) 123,301"; "Total net sales $ 478,834"; "Services 93,943"; "Total gross margin $ 233,602" | ✅ 25.7% and 40.2% |
+| AAPL · Themes | None at launch | — | — | — |
+| MSFT · Card hook | Additions to property and equipment about doubled, to $39.4 billion in the latest quarter | 10-Q · Cash Flows Statements (logged under MSFT) | "Additions to property and equipment (39,367 ) (19,394 )" | ✅ 2.03× |
+| MSFT · Theme: Businesses behind other businesses | Microsoft Cloud, counted as commercial revenue (Azure, Microsoft 365 for organisations, industry software such as Dynamics 365), $63.9 billion, 69% of quarterly revenue | 10-Q · Item 2, Overview and Metrics; Note 16 | "Our Microsoft Cloud revenue, which includes Azure, Microsoft 365 commercial cloud, and Industry solutions cloud, was $63.9 billion"; "Commercial portion of revenue (comprising Azure, Microsoft 365 commercial cloud, Server products, Microsoft 365 commercial products, Industry solutions, and Frontier and support services)"; Industry solutions cloud includes "Dynamics 365"; "Total $ 92,279" | ✅ 63.9 ÷ 92.279 = 69.2%. Meets the rule ("most revenue from businesses or other organisations"). Azure being the largest product line alone wouldn't establish this, so the reason uses the commercial share instead |
+| MSFT · Theme: How companies earn repeat revenue | Organisations and households subscribe to Microsoft 365; $677 billion of commercial contracted revenue, about 30% within 12 months | 10-Q · Note 16; Item 2; Note 11 | "Microsoft 365 commercial subscriptions and services … and Microsoft 365 consumer cloud"; "Microsoft 365 consumer subscriber growth of 7%"; "related to the commercial portion of revenue was $677 billion … We expect to recognize approximately 30% … over the next 12 months" | ✅ Meets the rule (subscriptions and long-term contracts). A distinct reason from the membership above |
+| COST · Card hook | Much lower gross margins than most retailers; membership format integral to profitability | 10-K · Item 1; Item 7 (logged under COST) | "operate profitably at significantly lower gross margins … than most other retailers"; "The membership format is integral to our business and profitability." | ✅ |
+| COST · Theme: How companies earn repeat revenue | Yearly fee, $65 in the U.S.; 92.3% renewal | 10-K · Item 1 (logged under COST) | "Our annual fee for memberships is $65 in the U.S."; "Our member renewal rate was 92.3% in the U.S. and Canada" | ✅ Meets the rule (membership; fees $5.9B and "integral" to profitability) |
+| WMT · Card hook | Goal of growing operating income faster than sales, partly by expanding higher-margin businesses such as digital advertising | 10-Q · Item 2, Margin (logged under WMT) | "Our objective over the long-term is to achieve operating income leverage, which we define as growing operating income at a faster rate than net sales"; "expanding our ecosystem in higher margin areas, such as digital advertising" | ✅ |
+| WMT · Themes | None at launch | — | — | — |
+| MA · Card hook | Value-added services 41% of net revenue in Q3 2026, up from 40% | 10-Q · Note 3 (logged under MA) | "Value-added services and solutions 4,058 3,423"; "Net revenue $ 9,807 $ 8,602" | ✅ 41.4% and 39.8% |
+| MA · Theme: Businesses behind other businesses | Network fees, 59% of 2025 net revenue, charged to issuers, acquirers and other market participants, not cardholders | 10-K · Note 3; Item 1 | "Revenue from the Company’s payment network is primarily generated by charging fees to customers (issuers, acquirers and other market participants)"; "Payment network $ 19,476"; "Net revenue $ 32,791"; "We do not issue cards, extend credit, determine or receive revenue from interest rates or other fees charged to account holders by issuers" | ✅ 19,476 ÷ 32,791 = 59.4%. Meets the rule |
+| V · Card hook | $18.3 billion of client incentives in fiscal 2026, subtracted before reporting revenue | 10-K · Item 7 (logged under V) | "Client incentives (18,317)"; "net revenue is comprised principally of … reduced by client incentives" | ✅ |
+| V · Theme: Businesses behind other businesses | Revenue primarily from banks that issue cards and serve merchants, not shoppers | 10-K · Note 1, Revenue recognition | "The Company delivers its payments network services primarily to issuers and acquirers … and earns net revenue primarily from issuers and acquirers." | ✅ Meets the rule |
+
+---
+
+## Explore ideas: examples and "how it fits" labels
+
+**Reviewed:** 2026-12-03. Each idea tile shows one example sentence before anyone clicks, and each idea page labels how every member fits. The examples restate facts already logged above. The labels are short *editorial* summaries of the membership reasons logged above; they add no new facts.
+
+### Idea examples
+
+| Idea | Example shown on Explore | Source · location | Supporting text (excerpt) | Result |
+|---|---|---|---|---|
+| Repeat revenue | 84% of Intuitive Surgical's 2025 revenue came from instruments, service and leases rather than from selling its surgical robots. | ISRG 10-K · Item 7, Revenue; Recurring Revenue (logged under ISRG) | "Recurring revenue represents the revenue recognized from instruments and accessories, service, and operating lease arrangements"; "% of Total revenue 84%"; "We recognize up-front revenue from the placement of da Vinci surgical systems through sales or sales-type lease arrangements" | ✅ The remaining 16% ($1.6B) is up-front system revenue |
+| Behind other businesses | Visa earns its revenue mainly from banks, the ones that issue its cards and the ones that serve merchants, not from the shoppers who use the cards. | Visa 10-K · Note 1, Revenue recognition (logged under V) | "The Company delivers its payments network services primarily to issuers and acquirers … and earns net revenue primarily from issuers and acquirers." | ✅ |
+
+### How each company fits (labels)
+
+| Idea | Company | Label | Summarizes the logged reason |
+|---|---|---|---|
+| Repeat revenue | Costco | Membership fees | $65 yearly fee; 92.3% renewal (COST) |
+| Repeat revenue | Intuitive Surgical | Supplies for every procedure | Instruments wear out or expire and must be replaced; recurring revenue 84% (ISRG) |
+| Repeat revenue | McDonald's | Franchise rent and royalties | Rent and royalties based on a percent of franchisees' sales, 20-year agreements (MCD) |
+| Repeat revenue | Microsoft | Subscriptions and contracts | Microsoft 365 subscriptions; $677B commercial contracted revenue (MSFT) |
+| Repeat revenue | ADP | Clients that stay for years | Long-term client relationships; about 13-year Employer Services retention (ADP) |
+| Behind other businesses | Mastercard | Paid by banks | Network fees charged to issuers, acquirers and other market participants (MA) |
+| Behind other businesses | Visa | Paid by banks | Revenue primarily from issuers and acquirers (V) |
+| Behind other businesses | ADP | Paid by employers | Clients are employers; no client above 2% of revenue (ADP) |
+| Behind other businesses | Microsoft | Paid by organisations using its cloud | Microsoft Cloud, counted as commercial revenue, 69% of quarterly revenue (MSFT) |
+
+Visa and Mastercard share a label because they're paid the same way. The idea page says so, rather than inventing a difference.
+
+## Brokerage demo: the featured pair
+
+`src/data/demo.ts` features Costco and Intuitive Surgical side by side on the mock brokerage's Discover screen. Each side shows the company's logged "Repeat revenue" membership reason and source (see the COST and ISRG sections). One sentence is added:
+
+| Shown in the demo | Basis | Result |
+|---|---|---|
+| "A warehouse store and a surgical-robot maker look unrelated, but both keep getting paid after the first sale: Costco's members pay a yearly fee to keep shopping, and hospitals keep buying Intuitive's instruments, which wear out or expire, for each procedure." | Restates the two logged membership reasons: Costco's yearly fee and 92.3% renewal; Intuitive's instruments that "will either expire or wear out as they are used in surgery, at which point they need to be replaced" | *Editorial*. Adds no new figures |
+
+## Filing refresh replay (ISRG)
+
+The replay in `candidates/ISRG/` is a prototype and isn't published. Its evidence records hold the exact excerpts, and verification re-checks them against the stored copies in `fixtures/sec/ISRG/` (Q2 2026 release, accession 0001035267-26-000047; Q3 2026 release, accession 0001035267-26-000067; Company Facts from the Q3 10-Q, accession 0001035267-26-000071). The Q3 figures match the ISRG claims logged above. See `docs/filing-refresh.md`.

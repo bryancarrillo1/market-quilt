@@ -202,103 +202,7 @@ describe("storage failures leave the shortlist usable", () => {
 
   it("the server snapshot is empty and not ready, so hydration never mismatches", () => {
     const store = makeStore(new MemoryStorage());
-    expect(store.getServerSnapshot()).toEqual({ ready: false, items: [], issue: null, handoff: null });
-  });
-});
-
-describe("Use this question (adoptQuestion)", () => {
-  const QUESTION = "Are comparable sales growing because members shop more often, or because they spend more per visit?";
-
-  it("unsaved company: saves it once, fills the check note, and records a one-time handoff", () => {
-    const storage = new MemoryStorage();
-    const store = makeStore(storage);
-    expect(store.adoptQuestion("COST", QUESTION)).toBe("filled");
-    expect(store.getSnapshot().items).toEqual([
-      { ticker: "COST", savedAt: fixedNow().toISOString(), why: "", check: QUESTION },
-    ]);
-    expect(storage.writes).toBe(1); // one synchronous write: survives an immediate reload
-    expect(storage.stored().items[0].check).toBe(QUESTION);
-    expect(store.getSnapshot().handoff).toEqual({ ticker: "COST", field: "check", outcome: "filled", focused: false });
-  });
-
-  it.each([
-    ["empty", ""],
-    ["whitespace-only", "   \n"],
-  ])("saved company with a %s check note: fills it and keeps the other note and savedAt", (_label, check) => {
-    const storage = new MemoryStorage();
-    storage.data.set(
-      STORAGE_KEY,
-      JSON.stringify({ version: 1, items: [{ ticker: "COST", savedAt: "2026-11-01T00:00:00.000Z", why: "I shop there", check }] }),
-    );
-    const store = makeStore(storage);
-    expect(store.adoptQuestion("COST", QUESTION)).toBe("filled");
-    expect(store.getSnapshot().items).toEqual([
-      { ticker: "COST", savedAt: "2026-11-01T00:00:00.000Z", why: "I shop there", check: QUESTION },
-    ]);
-    expect(store.getSnapshot().handoff?.outcome).toBe("filled");
-  });
-
-  it("saved company with an existing note: keeps both notes, writes nothing, still hands off", () => {
-    const storage = new MemoryStorage();
-    storage.data.set(
-      STORAGE_KEY,
-      JSON.stringify({ version: 1, items: [{ ticker: "COST", savedAt: "2026-11-01T00:00:00.000Z", why: "W", check: "My own question" }] }),
-    );
-    const store = makeStore(storage);
-    const before = store.getSnapshot().items;
-    const writesBefore = storage.writes;
-    expect(store.adoptQuestion("COST", QUESTION)).toBe("kept");
-    expect(store.getSnapshot().items).toBe(before);
-    expect(storage.writes).toBe(writesBefore);
-    expect(store.getSnapshot().items[0]).toMatchObject({ why: "W", check: "My own question" });
-    expect(store.getSnapshot().handoff).toEqual({ ticker: "COST", field: "check", outcome: "kept", focused: false });
-  });
-
-  it("a second use after filling keeps the note and never duplicates the entry", () => {
-    const store = makeStore(new MemoryStorage());
-    store.adoptQuestion("COST", QUESTION);
-    expect(store.adoptQuestion("COST", QUESTION)).toBe("kept");
-    expect(store.getSnapshot().items).toHaveLength(1);
-  });
-
-  it("the handoff is in memory only: absent from storage and after a reload", () => {
-    const storage = new MemoryStorage();
-    const store = makeStore(storage);
-    store.adoptQuestion("COST", QUESTION);
-    expect(storage.stored()).not.toHaveProperty("handoff");
-    expect(makeStore(storage).getSnapshot().handoff).toBeNull(); // a reload starts a new store
-  });
-
-  it("jumps once, keeps the confirmation for the visit, and clears it when the visit ends", () => {
-    const store = makeStore(new MemoryStorage());
-    store.adoptQuestion("COST", QUESTION);
-    // Leaving the brief for the Shortlist must not drop a handoff that hasn't been shown yet.
-    store.endShortlistVisit();
-    expect(store.getSnapshot().handoff).toMatchObject({ outcome: "filled", focused: false });
-    // The Shortlist focuses the note: the confirmation stays, but it won't jump again.
-    store.markHandoffFocused();
-    store.markHandoffFocused(); // idempotent (Strict Mode runs effects twice in dev)
-    expect(store.getSnapshot().handoff).toMatchObject({ outcome: "filled", focused: true });
-    // Navigating away ends the visit: no stale confirmation on a normal return.
-    store.endShortlistVisit();
-    expect(store.getSnapshot().handoff).toBeNull();
-    // A fresh use starts a new one-time jump.
-    expect(store.adoptQuestion("COST", QUESTION)).toBe("kept");
-    expect(store.getSnapshot().handoff).toMatchObject({ outcome: "kept", focused: false });
-  });
-
-  it("works in memory when storage is blocked", () => {
-    const store = makeStore(() => {
-      throw new Error("SecurityError");
-    });
-    expect(store.adoptQuestion("COST", QUESTION)).toBe("filled");
-    expect(store.getSnapshot().items[0].check).toBe(QUESTION);
-  });
-
-  it("ignores tickers the app doesn't cover", () => {
-    const store = makeStore(new MemoryStorage());
-    expect(store.adoptQuestion("XYZ", QUESTION)).toBeNull();
-    expect(store.getSnapshot().handoff).toBeNull();
+    expect(store.getServerSnapshot()).toEqual({ ready: false, items: [], issue: null });
   });
 });
 
@@ -371,22 +275,6 @@ describe("several tabs share one shortlist (read-modify-write)", () => {
       { ticker: "COST", savedAt: "2026-11-01T00:00:00.000Z", why: "From A", check: "" },
       { ticker: "V", savedAt: fixedNow().toISOString(), why: "", check: "" },
     ]);
-  });
-
-  it("Use this question in a stale tab fills an empty note without losing tab A's edit", () => {
-    const { storage, a, b } = twoTabs();
-    a.setNote("COST", "why", "From A");
-    expect(b.adoptQuestion("COST", "Q?")).toBe("filled");
-    expect(storage.stored().items[0]).toMatchObject({ why: "From A", check: "Q?" });
-    expect(b.getSnapshot().handoff).toMatchObject({ ticker: "COST", outcome: "filled", focused: false });
-  });
-
-  it("Use this question in a stale tab keeps a check note another tab already wrote", () => {
-    const { storage, a, b } = twoTabs();
-    a.setNote("COST", "check", "Mine from A");
-    expect(b.adoptQuestion("COST", "Q?")).toBe("kept");
-    expect(storage.stored().items[0].check).toBe("Mine from A");
-    expect(b.getSnapshot().items[0].check).toBe("Mine from A");
   });
 
   it("refresh() picks up another tab's change and notifies subscribers; an unchanged read keeps the snapshot", () => {

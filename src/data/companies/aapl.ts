@@ -22,9 +22,15 @@ export const apple: Company = {
   ticker: "AAPL",
   name: "Apple",
   cik: "0000320193",
-  category: "technology",
+  sector: "technology",
+  industry: "Devices and services",
   oneLiner:
     "Designs the iPhone, Mac and other devices, and sells services such as the App Store, iCloud and Apple Music.",
+  hook: {
+    text: "Services were about a quarter of Apple's net sales in fiscal 2026 but about 40% of its gross margin.",
+    source: { ...apple10K, location: "Item 7. MD&A, Products and Services Performance and Gross Margin tables" },
+  },
+  themes: [],
   lastReviewed: "2026-11-30",
   howItMakesMoney: {
     status: "verified",

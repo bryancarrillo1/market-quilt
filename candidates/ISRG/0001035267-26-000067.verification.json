@@ -1,0 +1,938 @@
+{
+  "kind": "refresh-verification",
+  "ticker": "ISRG",
+  "revision": "sha256:1fcf7c19b3486b9cd9ac4f0728044ea152b3573bbc748ae832a518a40431ea19",
+  "passed": true,
+  "checks": [
+    {
+      "check": "fixture-integrity",
+      "target": "fixtures",
+      "ok": true,
+      "detail": "All stored files match their recorded hashes"
+    },
+    {
+      "check": "period",
+      "target": "filing",
+      "ok": true,
+      "detail": "Filing reports Q3 2026 (2026-07-01 to 2026-09-30); candidate says Q3 2026 (2026-07-01 to 2026-09-30)"
+    },
+    {
+      "check": "excerpt",
+      "target": "E-dateline",
+      "ok": true,
+      "detail": "Stored document is 0001035267-26-000067 at https://www.sec.gov/Archives/edgar/data/1035267/000103526726000067/q326ex-991earningsrelease.htm"
+    },
+    {
+      "check": "excerpt",
+      "target": "E-dateline",
+      "ok": true,
+      "detail": "Found verbatim in isrg-2026-q3-release"
+    },
+    {
+      "check": "section",
+      "target": "E-dateline",
+      "ok": true,
+      "detail": "Excerpt sits under \"Dateline\"; record says \"Dateline\""
+    },
+    {
+      "check": "binding",
+      "target": "E-dateline",
+      "ok": true,
+      "detail": "Values and their roles match a fresh extraction: published October 20, 2026 = release.date (current), periodEnd September 30, 2026 = period.end (current)"
+    },
+    {
+      "check": "period",
+      "target": "E-dateline",
+      "ok": true,
+      "detail": "Document reports Q3 2026 (2026-07-01 to 2026-09-30); record says Q3 2026 (2026-07-01 to 2026-09-30); this filing's current period is Q3 2026 (2026-07-01 to 2026-09-30)"
+    },
+    {
+      "check": "units",
+      "target": "E-dateline",
+      "ok": true,
+      "detail": "published: expected \"October 20, 2026\" in the excerpt"
+    },
+    {
+      "check": "units",
+      "target": "E-dateline",
+      "ok": true,
+      "detail": "periodEnd: expected \"September 30, 2026\" in the excerpt"
+    },
+    {
+      "check": "basis",
+      "target": "E-dateline",
+      "ok": true,
+      "detail": "Record basis not-applicable; excerpt names no basis"
+    },
+    {
+      "check": "excerpt",
+      "target": "E-procedures",
+      "ok": true,
+      "detail": "Stored document is 0001035267-26-000067 at https://www.sec.gov/Archives/edgar/data/1035267/000103526726000067/q326ex-991earningsrelease.htm"
+    },
+    {
+      "check": "excerpt",
+      "target": "E-procedures",
+      "ok": true,
+      "detail": "Found verbatim in isrg-2026-q3-release"
+    },
+    {
+      "check": "section",
+      "target": "E-procedures",
+      "ok": true,
+      "detail": "Excerpt sits under \"Q3 Highlights\"; record says \"Q3 Highlights\""
+    },
+    {
+      "check": "binding",
+      "target": "E-procedures",
+      "ok": true,
+      "detail": "Values and their roles match a fresh extraction: worldwide 15 = procedures.growth (current), daVinci 14 = procedures.da-vinci.growth (current), ion 31 = procedures.ion.growth (current)"
+    },
+    {
+      "check": "period",
+      "target": "E-procedures",
+      "ok": true,
+      "detail": "Document reports Q3 2026 (2026-07-01 to 2026-09-30); record says Q3 2026 (2026-07-01 to 2026-09-30); this filing's current period is Q3 2026 (2026-07-01 to 2026-09-30)"
+    },
+    {
+      "check": "units",
+      "target": "E-procedures",
+      "ok": true,
+      "detail": "worldwide: expected \"15%\" in the excerpt"
+    },
+    {
+      "check": "units",
+      "target": "E-procedures",
+      "ok": true,
+      "detail": "daVinci: expected \"14%\" in the excerpt"
+    },
+    {
+      "check": "units",
+      "target": "E-procedures",
+      "ok": true,
+      "detail": "ion: expected \"31%\" in the excerpt"
+    },
+    {
+      "check": "basis",
+      "target": "E-procedures",
+      "ok": true,
+      "detail": "Record basis operating; excerpt names no basis"
+    },
+    {
+      "check": "excerpt",
+      "target": "E-placements",
+      "ok": true,
+      "detail": "Stored document is 0001035267-26-000067 at https://www.sec.gov/Archives/edgar/data/1035267/000103526726000067/q326ex-991earningsrelease.htm"
+    },
+    {
+      "check": "excerpt",
+      "target": "E-placements",
+      "ok": true,
+      "detail": "Found verbatim in isrg-2026-q3-release"
+    },
+    {
+      "check": "section",
+      "target": "E-placements",
+      "ok": true,
+      "detail": "Excerpt sits under \"Q3 Highlights\"; record says \"Q3 Highlights\""
+    },
+    {
+      "check": "binding",
+      "target": "E-placements",
+      "ok": true,
+      "detail": "Values and their roles match a fresh extraction: current 546 = placements.da-vinci (current), prior 427 = placements.da-vinci (prior-year)"
+    },
+    {
+      "check": "period",
+      "target": "E-placements",
+      "ok": true,
+      "detail": "Document reports Q3 2026 (2026-07-01 to 2026-09-30); record says Q3 2026 (2026-07-01 to 2026-09-30); this filing's current period is Q3 2026 (2026-07-01 to 2026-09-30)"
+    },
+    {
+      "check": "units",
+      "target": "E-placements",
+      "ok": true,
+      "detail": "current: expected \"546\" in the excerpt"
+    },
+    {
+      "check": "units",
+      "target": "E-placements",
+      "ok": true,
+      "detail": "prior: expected \"427\" in the excerpt"
+    },
+    {
+      "check": "basis",
+      "target": "E-placements",
+      "ok": true,
+      "detail": "Record basis operating; excerpt names no basis"
+    },
+    {
+      "check": "excerpt",
+      "target": "E-revenue",
+      "ok": true,
+      "detail": "Stored document is 0001035267-26-000067 at https://www.sec.gov/Archives/edgar/data/1035267/000103526726000067/q326ex-991earningsrelease.htm"
+    },
+    {
+      "check": "excerpt",
+      "target": "E-revenue",
+      "ok": true,
+      "detail": "Found verbatim in isrg-2026-q3-release"
+    },
+    {
+      "check": "section",
+      "target": "E-revenue",
+      "ok": true,
+      "detail": "Excerpt sits under \"Q3 Highlights\"; record says \"Q3 Highlights\""
+    },
+    {
+      "check": "binding",
+      "target": "E-revenue",
+      "ok": true,
+      "detail": "Values and their roles match a fresh extraction: current 3.05 = revenue (current), growth 22 = revenue.growth (current), prior 2.51 = revenue (prior-year)"
+    },
+    {
+      "check": "period",
+      "target": "E-revenue",
+      "ok": true,
+      "detail": "Document reports Q3 2026 (2026-07-01 to 2026-09-30); record says Q3 2026 (2026-07-01 to 2026-09-30); this filing's current period is Q3 2026 (2026-07-01 to 2026-09-30)"
+    },
+    {
+      "check": "units",
+      "target": "E-revenue",
+      "ok": true,
+      "detail": "current: expected \"$3.05 billion\" in the excerpt"
+    },
+    {
+      "check": "units",
+      "target": "E-revenue",
+      "ok": true,
+      "detail": "growth: expected \"22%\" in the excerpt"
+    },
+    {
+      "check": "units",
+      "target": "E-revenue",
+      "ok": true,
+      "detail": "prior: expected \"$2.51 billion\" in the excerpt"
+    },
+    {
+      "check": "basis",
+      "target": "E-revenue",
+      "ok": true,
+      "detail": "Record basis GAAP; excerpt names no basis"
+    },
+    {
+      "check": "excerpt",
+      "target": "E-gaap-eps",
+      "ok": true,
+      "detail": "Stored document is 0001035267-26-000067 at https://www.sec.gov/Archives/edgar/data/1035267/000103526726000067/q326ex-991earningsrelease.htm"
+    },
+    {
+      "check": "excerpt",
+      "target": "E-gaap-eps",
+      "ok": true,
+      "detail": "Found verbatim in isrg-2026-q3-release"
+    },
+    {
+      "check": "section",
+      "target": "E-gaap-eps",
+      "ok": true,
+      "detail": "Excerpt sits under \"Q3 Highlights\"; record says \"Q3 Highlights\""
+    },
+    {
+      "check": "binding",
+      "target": "E-gaap-eps",
+      "ok": true,
+      "detail": "Values and their roles match a fresh extraction: current 1.49 = eps.gaap (current), prior 1.95 = eps.gaap (prior-year)"
+    },
+    {
+      "check": "period",
+      "target": "E-gaap-eps",
+      "ok": true,
+      "detail": "Document reports Q3 2026 (2026-07-01 to 2026-09-30); record says Q3 2026 (2026-07-01 to 2026-09-30); this filing's current period is Q3 2026 (2026-07-01 to 2026-09-30)"
+    },
+    {
+      "check": "units",
+      "target": "E-gaap-eps",
+      "ok": true,
+      "detail": "current: expected \"$1.49 per diluted share\" in the excerpt"
+    },
+    {
+      "check": "units",
+      "target": "E-gaap-eps",
+      "ok": true,
+      "detail": "prior: expected \"$1.95 per diluted share\" in the excerpt"
+    },
+    {
+      "check": "basis",
+      "target": "E-gaap-eps",
+      "ok": true,
+      "detail": "Record basis GAAP; excerpt mentions GAAP"
+    },
+    {
+      "check": "excerpt",
+      "target": "E-non-gaap-eps",
+      "ok": true,
+      "detail": "Stored document is 0001035267-26-000067 at https://www.sec.gov/Archives/edgar/data/1035267/000103526726000067/q326ex-991earningsrelease.htm"
+    },
+    {
+      "check": "excerpt",
+      "target": "E-non-gaap-eps",
+      "ok": true,
+      "detail": "Found verbatim in isrg-2026-q3-release"
+    },
+    {
+      "check": "section",
+      "target": "E-non-gaap-eps",
+      "ok": true,
+      "detail": "Excerpt sits under \"Q3 Highlights\"; record says \"Q3 Highlights\""
+    },
+    {
+      "check": "binding",
+      "target": "E-non-gaap-eps",
+      "ok": true,
+      "detail": "Values and their roles match a fresh extraction: current 3.00 = eps.non-gaap (current), prior 2.40 = eps.non-gaap (prior-year)"
+    },
+    {
+      "check": "period",
+      "target": "E-non-gaap-eps",
+      "ok": true,
+      "detail": "Document reports Q3 2026 (2026-07-01 to 2026-09-30); record says Q3 2026 (2026-07-01 to 2026-09-30); this filing's current period is Q3 2026 (2026-07-01 to 2026-09-30)"
+    },
+    {
+      "check": "units",
+      "target": "E-non-gaap-eps",
+      "ok": true,
+      "detail": "current: expected \"$3.00 per diluted share\" in the excerpt"
+    },
+    {
+      "check": "units",
+      "target": "E-non-gaap-eps",
+      "ok": true,
+      "detail": "prior: expected \"$2.40 per diluted share\" in the excerpt"
+    },
+    {
+      "check": "basis",
+      "target": "E-non-gaap-eps",
+      "ok": true,
+      "detail": "Record basis non-GAAP; excerpt mentions non-GAAP"
+    },
+    {
+      "check": "excerpt",
+      "target": "E-instruments-revenue",
+      "ok": true,
+      "detail": "Stored document is 0001035267-26-000067 at https://www.sec.gov/Archives/edgar/data/1035267/000103526726000067/q326ex-991earningsrelease.htm"
+    },
+    {
+      "check": "excerpt",
+      "target": "E-instruments-revenue",
+      "ok": true,
+      "detail": "Found verbatim in isrg-2026-q3-release"
+    },
+    {
+      "check": "section",
+      "target": "E-instruments-revenue",
+      "ok": true,
+      "detail": "Excerpt sits under \"Q3 Financial Summary\"; record says \"Q3 Financial Summary\""
+    },
+    {
+      "check": "binding",
+      "target": "E-instruments-revenue",
+      "ok": true,
+      "detail": "Values and their roles match a fresh extraction: growth 18 = instruments-revenue.growth (current), current 1.80 = instruments-revenue (current)"
+    },
+    {
+      "check": "period",
+      "target": "E-instruments-revenue",
+      "ok": true,
+      "detail": "Document reports Q3 2026 (2026-07-01 to 2026-09-30); record says Q3 2026 (2026-07-01 to 2026-09-30); this filing's current period is Q3 2026 (2026-07-01 to 2026-09-30)"
+    },
+    {
+      "check": "units",
+      "target": "E-instruments-revenue",
+      "ok": true,
+      "detail": "growth: expected \"18%\" in the excerpt"
+    },
+    {
+      "check": "units",
+      "target": "E-instruments-revenue",
+      "ok": true,
+      "detail": "current: expected \"$1.80 billion\" in the excerpt"
+    },
+    {
+      "check": "basis",
+      "target": "E-instruments-revenue",
+      "ok": true,
+      "detail": "Record basis GAAP; excerpt names no basis"
+    },
+    {
+      "check": "excerpt",
+      "target": "E-procedure-outlook",
+      "ok": true,
+      "detail": "Stored document is 0001035267-26-000067 at https://www.sec.gov/Archives/edgar/data/1035267/000103526726000067/q326ex-991earningsrelease.htm"
+    },
+    {
+      "check": "excerpt",
+      "target": "E-procedure-outlook",
+      "ok": true,
+      "detail": "Found verbatim in isrg-2026-q3-release"
+    },
+    {
+      "check": "section",
+      "target": "E-procedure-outlook",
+      "ok": true,
+      "detail": "Excerpt sits under \"2026 Financial Outlook\"; record says \"2026 Financial Outlook\""
+    },
+    {
+      "check": "binding",
+      "target": "E-procedure-outlook",
+      "ok": true,
+      "detail": "Values and their roles match a fresh extraction: low 14 = outlook.da-vinci-procedures.growth (outlook-low), high 15 = outlook.da-vinci-procedures.growth (outlook-high)"
+    },
+    {
+      "check": "period",
+      "target": "E-procedure-outlook",
+      "ok": true,
+      "detail": "Outlook for 2026 in a release for Q3 2026 (2026-07-01 to 2026-09-30)"
+    },
+    {
+      "check": "units",
+      "target": "E-procedure-outlook",
+      "ok": true,
+      "detail": "low: expected \"14%\" in the excerpt"
+    },
+    {
+      "check": "units",
+      "target": "E-procedure-outlook",
+      "ok": true,
+      "detail": "high: expected \"15%\" in the excerpt"
+    },
+    {
+      "check": "basis",
+      "target": "E-procedure-outlook",
+      "ok": true,
+      "detail": "Record basis operating; excerpt names no basis"
+    },
+    {
+      "check": "excerpt",
+      "target": "E-settlement-charge",
+      "ok": true,
+      "detail": "Stored document is 0001035267-26-000067 at https://www.sec.gov/Archives/edgar/data/1035267/000103526726000067/q326ex-991earningsrelease.htm"
+    },
+    {
+      "check": "excerpt",
+      "target": "E-settlement-charge",
+      "ok": true,
+      "detail": "Found verbatim in isrg-2026-q3-release"
+    },
+    {
+      "check": "section",
+      "target": "E-settlement-charge",
+      "ok": true,
+      "detail": "Excerpt sits under \"Q3 Highlights\"; record says \"Q3 Highlights\""
+    },
+    {
+      "check": "binding",
+      "target": "E-settlement-charge",
+      "ok": true,
+      "detail": "Values and their roles match a fresh extraction: preTaxCharge 450 = settlement.pre-tax-charge (current), perShare 0.99 = settlement.after-tax-per-share (current)"
+    },
+    {
+      "check": "period",
+      "target": "E-settlement-charge",
+      "ok": true,
+      "detail": "Document reports Q3 2026 (2026-07-01 to 2026-09-30); record says Q3 2026 (2026-07-01 to 2026-09-30); this filing's current period is Q3 2026 (2026-07-01 to 2026-09-30)"
+    },
+    {
+      "check": "units",
+      "target": "E-settlement-charge",
+      "ok": true,
+      "detail": "preTaxCharge: expected \"$450 million\" in the excerpt"
+    },
+    {
+      "check": "units",
+      "target": "E-settlement-charge",
+      "ok": true,
+      "detail": "perShare: expected \"$0.99 per diluted share\" in the excerpt"
+    },
+    {
+      "check": "basis",
+      "target": "E-settlement-charge",
+      "ok": true,
+      "detail": "Record basis GAAP; excerpt mentions GAAP"
+    },
+    {
+      "check": "excerpt",
+      "target": "E-settlement-approval",
+      "ok": true,
+      "detail": "Stored document is 0001035267-26-000067 at https://www.sec.gov/Archives/edgar/data/1035267/000103526726000067/q326ex-991earningsrelease.htm"
+    },
+    {
+      "check": "excerpt",
+      "target": "E-settlement-approval",
+      "ok": true,
+      "detail": "Found verbatim in isrg-2026-q3-release"
+    },
+    {
+      "check": "section",
+      "target": "E-settlement-approval",
+      "ok": true,
+      "detail": "Excerpt sits under \"Q3 Financial Summary\"; record says \"Q3 Financial Summary\""
+    },
+    {
+      "check": "binding",
+      "target": "E-settlement-approval",
+      "ok": true,
+      "detail": "Values and their roles match a fresh extraction: none"
+    },
+    {
+      "check": "period",
+      "target": "E-settlement-approval",
+      "ok": true,
+      "detail": "Document reports Q3 2026 (2026-07-01 to 2026-09-30); record says Q3 2026 (2026-07-01 to 2026-09-30); this filing's current period is Q3 2026 (2026-07-01 to 2026-09-30)"
+    },
+    {
+      "check": "basis",
+      "target": "E-settlement-approval",
+      "ok": true,
+      "detail": "Record basis not-applicable; excerpt names no basis"
+    },
+    {
+      "check": "excerpt",
+      "target": "E-non-gaap-reconciliation",
+      "ok": true,
+      "detail": "Stored document is 0001035267-26-000067 at https://www.sec.gov/Archives/edgar/data/1035267/000103526726000067/q326ex-991earningsrelease.htm"
+    },
+    {
+      "check": "excerpt",
+      "target": "E-non-gaap-reconciliation",
+      "ok": true,
+      "detail": "Found verbatim in isrg-2026-q3-release"
+    },
+    {
+      "check": "section",
+      "target": "E-non-gaap-reconciliation",
+      "ok": true,
+      "detail": "Excerpt sits under \"Q3 Financial Summary\"; record says \"Q3 Financial Summary\""
+    },
+    {
+      "check": "binding",
+      "target": "E-non-gaap-reconciliation",
+      "ok": true,
+      "detail": "Values and their roles match a fresh extraction: none"
+    },
+    {
+      "check": "period",
+      "target": "E-non-gaap-reconciliation",
+      "ok": true,
+      "detail": "Document reports Q3 2026 (2026-07-01 to 2026-09-30); record says Q3 2026 (2026-07-01 to 2026-09-30); this filing's current period is Q3 2026 (2026-07-01 to 2026-09-30)"
+    },
+    {
+      "check": "basis",
+      "target": "E-non-gaap-reconciliation",
+      "ok": true,
+      "detail": "Record basis not-applicable; excerpt mentions non-GAAP"
+    },
+    {
+      "check": "section",
+      "target": "F-revenue-current",
+      "ok": true,
+      "detail": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax (USD) exists in Company Facts"
+    },
+    {
+      "check": "excerpt",
+      "target": "F-revenue-current",
+      "ok": true,
+      "detail": "Fact found verbatim in stored Company Facts"
+    },
+    {
+      "check": "excerpt",
+      "target": "F-revenue-current",
+      "ok": true,
+      "detail": "Fact filed in 10-Q 0001035267-26-000071; record says 10-Q 0001035267-26-000071"
+    },
+    {
+      "check": "period",
+      "target": "F-revenue-current",
+      "ok": true,
+      "detail": "Fact covers 2026-07-01 to 2026-09-30; record says Q3 2026 (2026-07-01 to 2026-09-30) as current; current for this filing is Q3 2026 (2026-07-01 to 2026-09-30)"
+    },
+    {
+      "check": "binding",
+      "target": "F-revenue-current",
+      "ok": true,
+      "detail": "Fact for us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax is revenue (current); record says revenue (current)"
+    },
+    {
+      "check": "units",
+      "target": "F-revenue-current",
+      "ok": true,
+      "detail": "Fact unit USD, value 3048700000; record says usd 3048700000"
+    },
+    {
+      "check": "basis",
+      "target": "F-revenue-current",
+      "ok": true,
+      "detail": "us-gaap concept, record basis GAAP"
+    },
+    {
+      "check": "section",
+      "target": "F-revenue-prior-year",
+      "ok": true,
+      "detail": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax (USD) exists in Company Facts"
+    },
+    {
+      "check": "excerpt",
+      "target": "F-revenue-prior-year",
+      "ok": true,
+      "detail": "Fact found verbatim in stored Company Facts"
+    },
+    {
+      "check": "excerpt",
+      "target": "F-revenue-prior-year",
+      "ok": true,
+      "detail": "Fact filed in 10-Q 0001035267-26-000071; record says 10-Q 0001035267-26-000071"
+    },
+    {
+      "check": "period",
+      "target": "F-revenue-prior-year",
+      "ok": true,
+      "detail": "Fact covers 2025-07-01 to 2025-09-30; record says Q3 2025 (2025-07-01 to 2025-09-30) as prior-year; prior-year for this filing is Q3 2025 (2025-07-01 to 2025-09-30)"
+    },
+    {
+      "check": "binding",
+      "target": "F-revenue-prior-year",
+      "ok": true,
+      "detail": "Fact for us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax is revenue (prior-year); record says revenue (prior-year)"
+    },
+    {
+      "check": "units",
+      "target": "F-revenue-prior-year",
+      "ok": true,
+      "detail": "Fact unit USD, value 2505100000; record says usd 2505100000"
+    },
+    {
+      "check": "basis",
+      "target": "F-revenue-prior-year",
+      "ok": true,
+      "detail": "us-gaap concept, record basis GAAP"
+    },
+    {
+      "check": "section",
+      "target": "F-eps-current",
+      "ok": true,
+      "detail": "us-gaap:EarningsPerShareDiluted (USD/shares) exists in Company Facts"
+    },
+    {
+      "check": "excerpt",
+      "target": "F-eps-current",
+      "ok": true,
+      "detail": "Fact found verbatim in stored Company Facts"
+    },
+    {
+      "check": "excerpt",
+      "target": "F-eps-current",
+      "ok": true,
+      "detail": "Fact filed in 10-Q 0001035267-26-000071; record says 10-Q 0001035267-26-000071"
+    },
+    {
+      "check": "period",
+      "target": "F-eps-current",
+      "ok": true,
+      "detail": "Fact covers 2026-07-01 to 2026-09-30; record says Q3 2026 (2026-07-01 to 2026-09-30) as current; current for this filing is Q3 2026 (2026-07-01 to 2026-09-30)"
+    },
+    {
+      "check": "binding",
+      "target": "F-eps-current",
+      "ok": true,
+      "detail": "Fact for us-gaap:EarningsPerShareDiluted is eps.gaap (current); record says eps.gaap (current)"
+    },
+    {
+      "check": "units",
+      "target": "F-eps-current",
+      "ok": true,
+      "detail": "Fact unit USD/shares, value 1.49; record says usd-per-diluted-share 1.49"
+    },
+    {
+      "check": "basis",
+      "target": "F-eps-current",
+      "ok": true,
+      "detail": "us-gaap concept, record basis GAAP"
+    },
+    {
+      "check": "section",
+      "target": "F-eps-prior-year",
+      "ok": true,
+      "detail": "us-gaap:EarningsPerShareDiluted (USD/shares) exists in Company Facts"
+    },
+    {
+      "check": "excerpt",
+      "target": "F-eps-prior-year",
+      "ok": true,
+      "detail": "Fact found verbatim in stored Company Facts"
+    },
+    {
+      "check": "excerpt",
+      "target": "F-eps-prior-year",
+      "ok": true,
+      "detail": "Fact filed in 10-Q 0001035267-26-000071; record says 10-Q 0001035267-26-000071"
+    },
+    {
+      "check": "period",
+      "target": "F-eps-prior-year",
+      "ok": true,
+      "detail": "Fact covers 2025-07-01 to 2025-09-30; record says Q3 2025 (2025-07-01 to 2025-09-30) as prior-year; prior-year for this filing is Q3 2025 (2025-07-01 to 2025-09-30)"
+    },
+    {
+      "check": "binding",
+      "target": "F-eps-prior-year",
+      "ok": true,
+      "detail": "Fact for us-gaap:EarningsPerShareDiluted is eps.gaap (prior-year); record says eps.gaap (prior-year)"
+    },
+    {
+      "check": "units",
+      "target": "F-eps-prior-year",
+      "ok": true,
+      "detail": "Fact unit USD/shares, value 1.95; record says usd-per-diluted-share 1.95"
+    },
+    {
+      "check": "basis",
+      "target": "F-eps-prior-year",
+      "ok": true,
+      "detail": "us-gaap concept, record basis GAAP"
+    },
+    {
+      "check": "calculation",
+      "target": "C-revenue-growth",
+      "ok": true,
+      "detail": "Revenue growth from the same quarter a year earlier, from Company Facts: (3,048,700,000 − 2,505,100,000) ÷ 2,505,100,000 = 21.70%, shown as 22%; the filing states 22"
+    },
+    {
+      "check": "calculation",
+      "target": "C-revenue-billions",
+      "ok": true,
+      "detail": "Quarterly revenue in billions of dollars, rounded to two decimals, from Company Facts: 3,048,700,000 ÷ 1,000,000,000 = 3.0487, shown as 3.05; the filing states 3.05"
+    },
+    {
+      "check": "schema",
+      "target": "draft",
+      "ok": true,
+      "detail": "Draft matches the schema"
+    },
+    {
+      "check": "traceability",
+      "target": "metric.value",
+      "ok": true,
+      "detail": "Citations match the evidence records"
+    },
+    {
+      "check": "traceability",
+      "target": "metric.value",
+      "ok": true,
+      "detail": "Every number traces to cited evidence"
+    },
+    {
+      "check": "binding",
+      "target": "metric.value",
+      "ok": true,
+      "detail": "Every figure is bound to its metric and period; directions match"
+    },
+    {
+      "check": "basis",
+      "target": "metric.value",
+      "ok": true,
+      "detail": "Text ; cites operating"
+    },
+    {
+      "check": "traceability",
+      "target": "metric.headline",
+      "ok": true,
+      "detail": "Citations match the evidence records"
+    },
+    {
+      "check": "traceability",
+      "target": "metric.headline",
+      "ok": true,
+      "detail": "Every number traces to cited evidence"
+    },
+    {
+      "check": "binding",
+      "target": "metric.headline",
+      "ok": true,
+      "detail": "Every figure is bound to its metric and period; directions match"
+    },
+    {
+      "check": "basis",
+      "target": "metric.headline",
+      "ok": true,
+      "detail": "Text ; cites operating"
+    },
+    {
+      "check": "traceability",
+      "target": "metric.period",
+      "ok": true,
+      "detail": "Citations match the evidence records"
+    },
+    {
+      "check": "traceability",
+      "target": "metric.period",
+      "ok": true,
+      "detail": "Every number traces to cited evidence"
+    },
+    {
+      "check": "binding",
+      "target": "metric.period",
+      "ok": true,
+      "detail": "Every figure is bound to its metric and period; directions match"
+    },
+    {
+      "check": "basis",
+      "target": "metric.period",
+      "ok": true,
+      "detail": "Text ; cites not-applicable"
+    },
+    {
+      "check": "traceability",
+      "target": "metric.context",
+      "ok": true,
+      "detail": "Citations match the evidence records"
+    },
+    {
+      "check": "traceability",
+      "target": "metric.context",
+      "ok": true,
+      "detail": "Every number traces to cited evidence"
+    },
+    {
+      "check": "binding",
+      "target": "metric.context",
+      "ok": true,
+      "detail": "Every figure is bound to its metric and period; directions match"
+    },
+    {
+      "check": "basis",
+      "target": "metric.context",
+      "ok": true,
+      "detail": "Text ; cites operating"
+    },
+    {
+      "check": "traceability",
+      "target": "metric.whyItMatters",
+      "ok": true,
+      "detail": "Citations match the evidence records"
+    },
+    {
+      "check": "traceability",
+      "target": "metric.whyItMatters",
+      "ok": true,
+      "detail": "Every number traces to cited evidence"
+    },
+    {
+      "check": "binding",
+      "target": "metric.whyItMatters",
+      "ok": true,
+      "detail": "Every figure is bound to its metric and period; directions match"
+    },
+    {
+      "check": "basis",
+      "target": "metric.whyItMatters",
+      "ok": true,
+      "detail": "Text ; cites GAAP, operating"
+    },
+    {
+      "check": "traceability",
+      "target": "update.publishedDate",
+      "ok": true,
+      "detail": "Citations match the evidence records"
+    },
+    {
+      "check": "traceability",
+      "target": "update.publishedDate",
+      "ok": true,
+      "detail": "Every number traces to cited evidence"
+    },
+    {
+      "check": "binding",
+      "target": "update.publishedDate",
+      "ok": true,
+      "detail": "Every figure is bound to its metric and period; directions match"
+    },
+    {
+      "check": "basis",
+      "target": "update.publishedDate",
+      "ok": true,
+      "detail": "Text ; cites not-applicable"
+    },
+    {
+      "check": "traceability",
+      "target": "update.headline",
+      "ok": true,
+      "detail": "Citations match the evidence records"
+    },
+    {
+      "check": "traceability",
+      "target": "update.headline",
+      "ok": true,
+      "detail": "Every number traces to cited evidence"
+    },
+    {
+      "check": "binding",
+      "target": "update.headline",
+      "ok": true,
+      "detail": "Every figure is bound to its metric and period; directions match"
+    },
+    {
+      "check": "basis",
+      "target": "update.headline",
+      "ok": true,
+      "detail": "Text ; cites not-applicable"
+    },
+    {
+      "check": "traceability",
+      "target": "update.whatHappened",
+      "ok": true,
+      "detail": "Citations match the evidence records"
+    },
+    {
+      "check": "traceability",
+      "target": "update.whatHappened",
+      "ok": true,
+      "detail": "Every number traces to cited evidence"
+    },
+    {
+      "check": "binding",
+      "target": "update.whatHappened",
+      "ok": true,
+      "detail": "Every figure is bound to its metric and period; directions match"
+    },
+    {
+      "check": "basis",
+      "target": "update.whatHappened",
+      "ok": true,
+      "detail": "Text says GAAP ; cites not-applicable, GAAP, , operating"
+    },
+    {
+      "check": "traceability",
+      "target": "update.whyInvestigate",
+      "ok": true,
+      "detail": "Citations match the evidence records"
+    },
+    {
+      "check": "traceability",
+      "target": "update.whyInvestigate",
+      "ok": true,
+      "detail": "Every number traces to cited evidence"
+    },
+    {
+      "check": "binding",
+      "target": "update.whyInvestigate",
+      "ok": true,
+      "detail": "Every figure is bound to its metric and period; directions match"
+    },
+    {
+      "check": "basis",
+      "target": "update.whyInvestigate",
+      "ok": true,
+      "detail": "Text says GAAP says non-GAAP ; cites GAAP, not-applicable, non-GAAP"
+    }
+  ]
+}

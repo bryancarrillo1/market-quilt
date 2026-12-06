@@ -1,26 +1,41 @@
-# Stock discovery and research for fund investors
+# Stock discovery for self-directed investors
 
 ## Product goal
 
-Help independent investors who mainly own ETFs or mutual funds discover individual businesses they may not have considered, understand what drives those businesses, and form their own view on whether a stock deserves more of their time. Buying, waiting, and passing are all valid outcomes.
+Help someone who arrives without a ticker in mind find a business that interests them, understand why it belongs in a theme or sector, and decide whether to look into it further. Buying, waiting and passing are all valid outcomes.
 
-**Positioning.** This is a discovery and research companion that works alongside a brokerage such as Robinhood; it isn't a replacement for one. The differentiator is the discovery and research experience, not how much financial data we show. We don't execute trades, predict prices, or tell people what to buy.
+**Audience.** Self-directed retail investors who want to discover and understand individual companies. This includes beginners who mostly own ETFs or mutual funds, and people who already invest in individual stocks.
+
+**Positioning.** A standalone discovery app for retail investors. It works alongside whatever brokerage someone already uses and doesn't replace it. We don't execute trades, predict prices, or tell people what to buy. Brokerage integrations remain a possible future option (see [Exploratory work](#exploratory-work-outside-the-current-mvp)), not the current customer.
+
+**Differentiation: discovery first.** Cross-sector themes and company comparisons surface connections people might not think to search for, such as why a warehouse club and a surgical-robot maker both earn repeat revenue. Company briefs stay concise, neutral and sourced. People decide for themselves how and where to research further. The product is the discovery experience, not the amount of financial data shown.
 
 **Tone.** Approachable without being a tutorial. Introduce meaningful investing concepts where they come up naturally (a metric, a risk, a valuation question) and let people investigate further on their own. Analytical, neutral, concise, and specific to each company.
 
-**First-session outcome.** Within five minutes, someone who mainly invests through funds can discover a company, explain how it makes money, name one risk, and describe what they would research next. Saving a candidate with a next step is optional. A well-reasoned pass is a successful outcome.
+**First-session outcome.** Within a few minutes, someone with no ticker in mind can find a company that interests them, say why it belongs in its theme or sector and how it makes money, and decide whether it's worth a closer look. Saving it to the Shortlist is optional. A well-reasoned pass is a successful outcome.
 
-**Build hypothesis.** Familiar businesses, and businesses people use without noticing, give fund investors a way in. A short, sourced company brief and a concrete research question that can be answered from public sources help them decide whether a stock deserves more time.
+**Build hypothesis.** Familiar businesses, businesses people use without noticing, and unexpected connections between companies in different sectors give people a way in. A short, sourced brief helps them decide whether a company deserves more of their time.
 
-## Current scope: six-company MVP
+**Business model.** Open. Retail monetization is undecided. The mock brokerage and potential brokerage integrations stay as future options.
 
-The app is a responsive, local-first web app with three screens and a curated universe of six U.S. stocks: Apple and Microsoft (**Technology**), Costco and Walmart (**Retail**), and Visa and Mastercard (**Payments**). Companies are listed alphabetically within categories.
+## Scope at a glance
+
+| | What it covers |
+|---|---|
+| **Core MVP (exists)** | Standalone Explore, theme and sector browsing, company search, sourced briefs and an optional Shortlist, for nine hand-verified companies. The publishing gate and the claim-by-claim verification log. |
+| **Next milestone** | Revise the standalone Explore experience with Impeccable, prioritizing the flow from opening Explore to finding an interesting company, on the current nine companies. Then expand in batches toward 100+ verified companies while testing the filing-refresh workflow. See [Next milestone](#next-milestone). |
+| **Longer-term bets** | Company comparisons, activity-based discovery, S&P 500 coverage with periodic refreshes, valuation and price context, a retail business model, brokerage integrations. See [Longer-term bets](#longer-term-bets). |
+| **Outside the MVP** | Research checklists, progress tracking and save-a-question prompts. Partner outreach and integration work. Accounts, quotes, order flows and personalization. |
+
+## What exists: the standalone app (nine companies)
+
+The app is a responsive, local-first web app with three screens and a curated universe of nine U.S. stocks in six sectors: Apple and Microsoft (**Technology**), Costco and Walmart (**Consumer staples**), Mastercard and Visa (**Financials**), McDonald's (**Consumer discretionary**), Intuitive Surgical (**Health care**) and ADP (**Industrials**). Sectors use the broad names fund fact sheets use; the assignments are our own. Two editorial themes connect companies across sectors: **Businesses behind other businesses** and **How companies earn repeat revenue**.
 
 | Screen | User story | Requirements |
 | --- | --- | --- |
-| **Explore** | I own funds and want a few companies to start researching. | Show every published company on first load. Let users filter by category and search by company name or ticker. Each card has the company name, ticker, category, a one-sentence business description, and a link to the brief. A clear control resets filters when there are no results. |
-| **Company brief** | I want to understand this business and decide if it deserves a closer look. | Explain how the company makes money. Explain one business-specific metric in context, with its exact source label, units, reporting period, and source. Show one dated recent development, one material risk, and one company-specific research question. Link readers to the supporting filing or release. Include a save control. |
-| **Shortlist** | I want to remember why a company interested me and what I need to check before deciding. | Let users save and remove companies and edit a short note for each. Prompt for “Why am I interested?” and “What do I still need to check?” A “Use this question” action on the brief saves the company if needed, puts the brief’s research question into an empty “What do I still need to check?” note (never overwriting existing text), and jumps to that note once. Save changes locally and restore them after reload. Show an empty state that links to Explore. |
+| **Explore** | I have no ticker in mind and want to find a business worth a closer look. | Search, then a jump row (by idea, by sector, all companies), then **Explore by idea** first: each idea tile has a plain heading, one verified example, and chips naming the different ways its companies fit. Then sector buttons with counts, then every company by sector. Idea pages (`/themes/[theme]`) show "At a glance" (each way of fitting → its companies) and a card per company with a short fit label and one verified line; cards open briefs with `?idea=` so the brief links back. Sector pages list their companies A–Z. Uncovered sectors are listed as "Not covered yet". |
+| **Company brief** | I want to understand this business quickly and decide for myself whether to dig deeper. | Opens with the company's sector, its one-line description, its review date and which themes it belongs to. "The short version" follows, with four panels: how it makes money, one number with its reporting period, the latest verified development, and one risk. Each panel has its source. Then the brief's open question, with a link to where to start. Deeper context follows: more on the business, the number explained, what changed, one risk, and the question the brief leaves open. "Keep browsing" ends the brief: how this company fits each theme and the other companies in it. A "Back to <idea>" link appears when the brief was opened from an idea page. Saving is a quiet, optional control. No prompts to save or to answer a question. |
+| **Shortlist** | I want to keep track of companies I found interesting. | Saving is optional. Saved companies are listed with a link back to each brief; notes written in earlier versions stay readable and editable, but the app no longer prompts for new notes. Storage format, cross-tab safety and hidden entries for unpublished companies are unchanged. |
 
 ### Company brief content
 
@@ -40,31 +55,47 @@ The app is a responsive, local-first web app with three screens and a curated un
 
 ## Acceptance criteria
 
-- Explore loads every published entry. Searching by ticker or company name is case-insensitive. A category filter works with search, and a zero-results state offers a clear reset.
+- Explore loads every published entry. Search is global (all published companies, from any Explore page), case-insensitive, and ranks exact ticker matches first. A zero-results state says how many companies are covered and offers a clear reset. Sector and idea pages list only published companies, and every sector shows how many companies it covers.
 - Each supported ticker opens the right brief directly by URL. An unsupported ticker shows a clear way back to Explore.
 - Every displayed metric has its exact source label, units, a reporting period, a plain-language interpretation, and a source. Every event has a publication date and a source. The last-reviewed date is visible on each brief.
 - Saving the same ticker twice produces one entry. Users can edit its note, reload the page, and see the saved note. Removing a company removes it from the shortlist. Users can navigate back to a saved company’s brief.
 - Shortlist storage failures or invalid stored data leave the app usable. The main flow is usable by keyboard and at a narrow mobile viewport.
-- **Release rule:** a release shows only completed, verified briefs. During development, unfinished briefs may appear labelled “Brief in progress.”
+- **Release rule:** a production build shows only completed, verified briefs, on Explore, sector and idea pages, the Shortlist and direct company URLs. During development, unfinished briefs may appear labelled “Brief in progress.” Brief text never ships to the browser for Explore.
+- Every theme membership supports the theme's published inclusion rule with a company-specific reason and a primary source.
 
-## Usability test
+## Owner review checklist
 
-Give three people who mainly invest through funds this task: “Find a company you’d consider researching further. Tell me how it makes money, one risk, and what you’d research next.” Watch where they pause. The prototype passes if at least two complete the task unaided within five minutes. Run it on the six-company MVP to set a baseline before redesigning Explore, then repeat it after the redesign. The script is in `docs/usability-test.md`.
+A quick pass on the real site after each milestone. It replaces the earlier formal usability test.
 
-## Next: Explore as the flagship
+1. Run `npm run build && npm start` and open http://localhost:3000 in a private window, so the Shortlist starts empty.
+2. Starting on Explore with no ticker in mind, can you find a company that interests you within a couple of minutes? Note where you paused.
+3. On that company's brief, can you say how it makes money, why it belongs in its theme or sector, and one risk?
+4. Do the themes surface a connection you wouldn't have searched for?
+5. Is it clear whether this company is worth a closer look, and where you'd go next?
+6. Repeat steps 2–5 in a phone-sized window (about 375px wide).
+7. Write down what to change before the next batch.
 
-The current Explore page groups companies by category. That works for six companies but turns into a directory as coverage grows. The next stage makes Explore a discovery experience for people who arrive without a ticker in mind.
+## Next milestone
 
-- Discovery themes that don’t require knowledge of financial ratios, such as businesses behind other businesses, or businesses paid on repeat. Themes are editorial guidelines rather than fixed rules. A company can belong to several themes, and each membership explains, with a source, why the company belongs.
-- Conventional sector browsing and ticker or name search stay.
-- Concise cards: company name, ticker, business description, why it fits the theme, and its research question. The card shouldn’t duplicate the brief.
-- No implication that a featured or listed company is a better investment. Production shows only completed, verified briefs.
-- It scales from six companies to the full S&P 500.
+1. **Revise the standalone Explore experience with Impeccable.** Prioritize the flow from opening Explore to finding an interesting company. Keep the current nine companies for this UI pass. Review it with the checklist above.
+2. **Expand in batches toward 100+ verified companies.** Use each batch to test how well the filing-refresh workflow handles different kinds of businesses. Open choices for the first batch:
+   - Whether to fill the three single-company sectors first (Consumer discretionary, Health care, Industrials). Candidates: Booking Holdings, UnitedHealth, Union Pacific; Coca-Cola for Consumer staples.
+   - Whether the two themes read as clearly different, and whether to add a third ("A small cut of other people's sales": Visa, Mastercard, Apple, McDonald's).
+   - Whether the cards give enough reason to open a brief.
+   - Themes stay editorial guidelines, not fixed rules. Explore scales by keeping sector and idea pages server-rendered and sending only small card summaries to the browser.
 
-## Later
+## Longer-term bets
 
+- **Comparisons.** Side-by-side comparison of two companies, building on themes that already group comparable businesses.
 - **Dynamic discovery.** Let people discover companies through recent business activity as well as evergreen themes: earnings, material developments, guidance changes, and news. A “last reviewed” date is a freshness indicator, not a substitute.
-- **Coverage and freshness.** The aim is S&P 500 coverage with periodic refreshes. Keep evergreen research, periodically updated financial metrics, and frequently updated company activity separate, each with its own sources and freshness.
-- **Comparisons.** Side-by-side comparison of two companies.
+- **Coverage and freshness.** S&P 500 coverage with periodic refreshes. Keep evergreen research, periodically updated financial metrics, and frequently updated company activity separate, each with its own sources and freshness.
 - **Context, not recommendations.** Historical valuation context, price and performance data, and featured companies are deferred, not ruled out. They may be useful when presented with clear context and without recommendations.
+- **Business model.** Retail monetization is open. Brokerage integrations are one option; see below.
 - **Out of scope for now:** social media sentiment, trading execution, price predictions, and personalized stock recommendations. Before publishing or introducing anything like personalized picks, review data display and redistribution rights and the relevant investment-advice or brokerage rules.
+
+## Exploratory work (outside the current MVP)
+
+Built while testing a brokerage-first hypothesis. It stays in the repo as exploratory work and a possible future direction. Partner outreach and integration work are outside the current MVP. Notes and open questions are in [`docs/brokerage-pilot.md`](docs/brokerage-pilot.md).
+
+- **Mock brokerage (`/demo/brokerage`).** A made-up "Demo Brokerage" shell, labelled as a mock on every page, around a discovery module built from the existing catalog and publishing gate. Pages: Discover (the featured idea, a Costco/Intuitive pair with each company's sourced reason and what they share, every member with how it fits, other ideas), idea pages, company research (the short version, how it fits, "Open the cited context" with the number explained, why the update matters, one risk and full sources), a mock stock-detail page (no prices, a disabled Trade button, a session-only watchlist) and a watchlist. Browsing stays open-ended. No checklists, completion tracking or question prompts. A small panel counts the events a partner could measure, for the current tab only.
+- **Filing refresh prototype (Intuitive Surgical).** This one also feeds the next milestone: coverage expansion will test the same workflow on other businesses. `npm run refresh:replay` replays a real update: the brief's key metric and recent development as approved after the Q2 2026 release, then the Q3 2026 release (8-K, accession 0001035267-26-000067). Evidence extraction is code only; drafting is a separate, deterministic template that cites evidence IDs or returns "insufficient evidence"; excerpts are resolved from evidence records in code. Verification checks the excerpt, section, period, units, accounting basis, every calculation and that each number traces to its citations. A real Q2 excerpt labelled as Q3 fails. Candidates stay in `candidates/ISRG/`, outside the catalog, until a person approves the exact revision. Details in [`docs/filing-refresh.md`](docs/filing-refresh.md).

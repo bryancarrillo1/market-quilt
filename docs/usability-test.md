@@ -1,5 +1,7 @@
 # Five-minute usability test: baseline before the Explore redesign
 
+> **Archived.** This formal study was planned for the six-company MVP. Site reviews now use the short owner review checklist in [`stock-research-mvp.md`](../stock-research-mvp.md#owner-review-checklist). The script below is kept for reference only.
+
 **Purpose.** Measure how well the current six-company app supports a first session, before Explore is redesigned. Run the same script after the redesign and compare.
 
 **Pass rule (from the product brief).** At least 2 of 3 participants complete all four parts of the task, unaided, within five minutes:

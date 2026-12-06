@@ -44,8 +44,6 @@ export interface ShortlistSnapshot {
   ready: boolean;
   items: readonly ShortlistItem[];
   issue: ShortlistIssue | null;
-  /** A "Use this question" handoff in progress (memory only, never stored). */
-  handoff: Handoff | null;
 }
 
 /** The subset of the Storage API the shortlist uses. */
@@ -148,43 +146,9 @@ export function updateNote(
   return items.map((item) => (item.ticker === wanted ? { ...item, [field]: clampNote(value) } : item));
 }
 
-export type AdoptOutcome = "filled" | "kept";
-
-/**
- * Puts a brief's research question into "What do I still need to check?".
- * Saves the company if needed. Never overwrites a note that already has text.
- */
-export function adoptQuestionIn(
-  items: readonly ShortlistItem[],
-  ticker: string,
-  question: string,
-  now: Date,
-): { items: readonly ShortlistItem[]; outcome: AdoptOutcome } {
-  const saved = addItem(items, ticker, now);
-  const item = saved.find((i) => i.ticker === ticker.toUpperCase());
-  if (item && item.check.trim() !== "") return { items: saved, outcome: "kept" };
-  return { items: updateNote(saved, ticker, "check", question), outcome: "filled" };
-}
-
 /* ------------------------------------------------------------------ */
 /* Store                                                               */
 /* ------------------------------------------------------------------ */
-
-/**
- * A one-time request to jump to a note on the Shortlist, and the confirmation
- * shown for that visit. Held in memory only, never written to storage.
- *
- * Lifecycle: adoptQuestion() creates it (focused: false) → the Shortlist
- * focuses the note and calls markHandoffFocused() → the confirmation stays
- * visible until endShortlistVisit() runs when the user navigates away.
- */
-export interface Handoff {
-  ticker: string;
-  field: NoteField;
-  outcome: AdoptOutcome;
-  /** True once the Shortlist has moved focus to the note; it never jumps twice. */
-  focused: boolean;
-}
 
 export interface ShortlistStore {
   subscribe(listener: () => void): () => void;
@@ -194,12 +158,6 @@ export interface ShortlistStore {
   remove(ticker: string): void;
   setNote(ticker: string, field: NoteField, value: string): void;
   dismissIssue(): void;
-  /** Saves if needed, fills an empty check note, and records a one-time handoff. */
-  adoptQuestion(ticker: string, question: string): AdoptOutcome | null;
-  /** Records that the Shortlist focused the note, so it won't jump again. */
-  markHandoffFocused(): void;
-  /** Ends the Shortlist visit: clears a handoff whose note was already focused. */
-  endShortlistVisit(): void;
   /** Re-reads storage, e.g. after another tab changed it. */
   refresh(): void;
 }
@@ -214,7 +172,7 @@ export interface StoreOptions {
   watchExternalChanges?: (onChange: () => void) => () => void;
 }
 
-const SERVER_SNAPSHOT: ShortlistSnapshot = Object.freeze({ ready: false, items: [], issue: null, handoff: null });
+const SERVER_SNAPSHOT: ShortlistSnapshot = Object.freeze({ ready: false, items: [], issue: null });
 
 export function createShortlistStore({
   getStorage,
@@ -286,7 +244,7 @@ export function createShortlistStore({
 
   function load(): ShortlistSnapshot {
     const issue = sync();
-    return { ready: true, items: visible(entries), issue, handoff: null };
+    return { ready: true, items: visible(entries), issue };
   }
 
   function current(): ShortlistSnapshot {
@@ -325,10 +283,6 @@ export function createShortlistStore({
     publish(issue);
   }
 
-  function setHandoff(handoff: Handoff | null) {
-    emit({ ...current(), handoff });
-  }
-
   function refresh() {
     if (snapshot === null) return; // not loaded yet: the first read will be current
     const issue = sync();
@@ -362,25 +316,6 @@ export function createShortlistStore({
         if (!item || item[field] === clampNote(value)) return items;
         return updateNote(items, ticker, field, value);
       });
-    },
-    adoptQuestion(ticker, question) {
-      if (!knownTickers.has(ticker.toUpperCase())) return null;
-      let outcome: AdoptOutcome = "kept";
-      mutate((items) => {
-        const result = adoptQuestionIn(items, ticker, question, now());
-        outcome = result.outcome;
-        return result.items;
-      });
-      setHandoff({ ticker: ticker.toUpperCase(), field: "check", outcome, focused: false });
-      return outcome;
-    },
-    markHandoffFocused() {
-      const { handoff } = current();
-      if (handoff && !handoff.focused) setHandoff({ ...handoff, focused: true });
-    },
-    endShortlistVisit() {
-      const { handoff } = current();
-      if (handoff?.focused) setHandoff(null);
     },
     refresh,
     dismissIssue() {

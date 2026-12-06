@@ -1,0 +1,154 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-03T00:00:00Z",
+  "title": "Design System: Stock research for fund investors",
+  "extensions": {
+    "colorMeta": {
+      "paper-white": { "role": "neutral", "displayName": "Paper White", "canonical": "#ffffff", "tonalRamp": ["#16181b", "#2e3237", "#4b5058", "#646a73", "#9ca1a9", "#cdd1d7", "#e3e5e9", "#ffffff"] },
+      "sunk-gray": { "role": "neutral", "displayName": "Sunk Gray", "canonical": "#f6f7f9", "tonalRamp": ["#1b1e22", "#353a41", "#545a63", "#7a808a", "#a4a9b1", "#cdd1d7", "#e9ebee", "#f6f7f9"] },
+      "charcoal-ink": { "role": "neutral", "displayName": "Charcoal Ink", "canonical": "#16181b", "tonalRamp": ["#0b0c0e", "#16181b", "#2a2d32", "#40444b", "#5b6069", "#8a9099", "#c3c7cd", "#eef0f2"] },
+      "slate-ink": { "role": "neutral", "displayName": "Slate Ink", "canonical": "#4b5058", "tonalRamp": ["#1c1e22", "#30343a", "#4b5058", "#646a73", "#80868f", "#a3a8b0", "#cbced3", "#eceef0"] },
+      "muted-gray": { "role": "neutral", "displayName": "Muted Gray", "canonical": "#646a73", "tonalRamp": ["#22252a", "#373b41", "#4b5058", "#646a73", "#80868f", "#a3a8b0", "#cbced3", "#eceef0"] },
+      "hairline-gray": { "role": "neutral", "displayName": "Hairline Gray", "canonical": "#e3e5e9", "tonalRamp": ["#25282d", "#3c4047", "#5a5f68", "#7d838c", "#a6abb3", "#cdd1d7", "#e3e5e9", "#f6f7f9"] },
+      "rule-gray": { "role": "neutral", "displayName": "Rule Gray", "canonical": "#cdd1d7", "tonalRamp": ["#25282d", "#3c4047", "#5a5f68", "#7d838c", "#a6abb3", "#cdd1d7", "#e3e5e9", "#f6f7f9"] },
+      "cobalt": { "role": "primary", "displayName": "Cobalt", "canonical": "#1f44d4", "tonalRamp": ["#0d1a55", "#14287f", "#1a37a8", "#1f44d4", "#4f6be0", "#8a9ded", "#c3cdf7", "#eef1fc"] },
+      "cobalt-deep": { "role": "primary", "displayName": "Deep Cobalt", "canonical": "#1a37a8", "tonalRamp": ["#0d1a55", "#14287f", "#1a37a8", "#1f44d4", "#4f6be0", "#8a9ded", "#c3cdf7", "#eef1fc"] },
+      "cobalt-wash": { "role": "primary", "displayName": "Cobalt Wash", "canonical": "#eef1fc", "tonalRamp": ["#0d1a55", "#14287f", "#1a37a8", "#1f44d4", "#4f6be0", "#8a9ded", "#c3cdf7", "#eef1fc"] },
+      "saved-green": { "role": "status", "displayName": "Saved Green", "canonical": "#1d6b3a", "tonalRamp": ["#0b2a17", "#124424", "#1d6b3a", "#2c8a50", "#5aa978", "#93c9a6", "#c8e4d2", "#e9f4ed"] },
+      "saved-wash": { "role": "status", "displayName": "Saved Wash", "canonical": "#e9f4ed", "tonalRamp": ["#0b2a17", "#124424", "#1d6b3a", "#2c8a50", "#5aa978", "#93c9a6", "#c8e4d2", "#e9f4ed"] },
+      "danger-red": { "role": "status", "displayName": "Danger Red", "canonical": "#b3261e", "tonalRamp": ["#3f0d0a", "#651612", "#8c1e18", "#b3261e", "#d0564f", "#e59591", "#f3c9c6", "#fcefee"] },
+      "caution-wash": { "role": "status", "displayName": "Caution Wash", "canonical": "#fff6dc", "tonalRamp": ["#3d2f08", "#64500f", "#8e7319", "#b8962e", "#d9b44a", "#ebd189", "#f7e7b8", "#fff6dc"] },
+      "caution-rule": { "role": "status", "displayName": "Caution Rule", "canonical": "#d9b44a", "tonalRamp": ["#3d2f08", "#64500f", "#8e7319", "#b8962e", "#d9b44a", "#ebd189", "#f7e7b8", "#fff6dc"] }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "The lead theme's name on Explore; the large figure in the brief's short version." },
+      "headline": { "displayName": "Headline", "purpose": "Page titles (h1) on theme, sector and company pages; Explore's h1 runs smaller so the theme story outranks it." },
+      "title": { "displayName": "Title", "purpose": "Section headings (h2); secondary theme names step to 800." },
+      "subtitle": { "displayName": "Subtitle", "purpose": "h3, featured-pick company names, the brief's research question." },
+      "body": { "displayName": "Body", "purpose": "All running text on a 62ch measure." },
+      "citation": { "displayName": "Citation", "purpose": "Source lines directly under the claims they support." },
+      "label": { "displayName": "Ticker", "purpose": "Plain letterspaced muted tickers; never boxed." }
+    },
+    "shadows": [
+      { "name": "hover-lift", "value": "0 6px 18px -12px rgb(22 24 27 / 0.35)", "purpose": "Company cards and featured picks on hover only, with a 2px lift and charcoal border." },
+      { "name": "target-ring", "value": "0 0 0 1px #1f44d4", "purpose": "A theme company card reached by its anchor, paired with a cobalt border." }
+    ],
+    "motion": [
+      { "name": "ease-out", "value": "cubic-bezier(0.22, 1, 0.36, 1)", "purpose": "The only easing; all transitions declared inside prefers-reduced-motion: no-preference." },
+      { "name": "duration-color", "value": "140ms", "purpose": "Color, background, border and underline-color changes on links, buttons, cards, pills, search and the nav underline." },
+      { "name": "duration-shadow", "value": "180ms", "purpose": "Hover-lift shadow on clickable boxes." },
+      { "name": "duration-press", "value": "120ms", "purpose": "Transform: the 2px hover lift and 1px button press." }
+    ],
+    "breakpoints": [
+      { "name": "phone-row", "value": "30rem" },
+      { "name": "facts-columns", "value": "36rem" },
+      { "name": "sm", "value": "40rem" },
+      { "name": "front-page", "value": "60rem" },
+      { "name": "three-up", "value": "64rem" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Solid cobalt action button; hover deepens, press nudges 1px.",
+      "html": "<button class=\"ds-btn\">Save to shortlist</button>",
+      "css": ".ds-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0.5rem 1.05rem; border-radius: 8px; border: 1px solid #1f44d4; background: #1f44d4; color: #fff; font-family: 'Schibsted Grotesk', system-ui, sans-serif; font-size: 1.0625rem; font-weight: 600; cursor: pointer; transition: background-color 140ms cubic-bezier(0.22,1,0.36,1), border-color 140ms cubic-bezier(0.22,1,0.36,1), transform 120ms cubic-bezier(0.22,1,0.36,1); } .ds-btn:hover { background: #1a37a8; border-color: #1a37a8; } .ds-btn:active { transform: translateY(1px); } .ds-btn:focus-visible { outline: 2px solid #1f44d4; outline-offset: 3px; }"
+    },
+    {
+      "name": "Quiet Button",
+      "kind": "button",
+      "refersTo": "button-quiet",
+      "description": "White button with a gray border and charcoal text for secondary actions.",
+      "html": "<button class=\"ds-btn-quiet\">Remove</button>",
+      "css": ".ds-btn-quiet { display: inline-flex; align-items: center; min-height: 44px; padding: 0.5rem 1.05rem; border-radius: 8px; border: 1px solid #cdd1d7; background: #fff; color: #16181b; font-family: 'Schibsted Grotesk', system-ui, sans-serif; font-size: 1.0625rem; font-weight: 600; cursor: pointer; transition: background-color 140ms cubic-bezier(0.22,1,0.36,1), border-color 140ms cubic-bezier(0.22,1,0.36,1); } .ds-btn-quiet:hover { background: #f6f7f9; border-color: #16181b; } .ds-btn-quiet:focus-visible { outline: 2px solid #1f44d4; outline-offset: 3px; }"
+    },
+    {
+      "name": "Search Field",
+      "kind": "input",
+      "refersTo": "search-input",
+      "description": "Labelled 52px search input; border darkens on hover, cobalt on focus.",
+      "html": "<div class=\"ds-search\"><label for=\"ds-q\">Search companies</label><input id=\"ds-q\" type=\"search\" placeholder=\"Name, ticker or what it does\"></div>",
+      "css": ".ds-search { font-family: 'Schibsted Grotesk', system-ui, sans-serif; color: #16181b; } .ds-search label { display: block; font-weight: 600; margin-bottom: 0.4rem; } .ds-search input { width: 100%; min-height: 52px; font: inherit; font-size: 1.05rem; color: #16181b; background: #fff; border: 1px solid #cdd1d7; border-radius: 8px; padding: 0.7rem 0.9rem; transition: border-color 140ms cubic-bezier(0.22,1,0.36,1); } .ds-search input::placeholder { color: #646a73; } .ds-search input:hover { border-color: #4b5058; } .ds-search input:focus-visible { outline: 2px solid #1f44d4; outline-offset: 0; border-color: #1f44d4; }"
+    },
+    {
+      "name": "Header Navigation",
+      "kind": "nav",
+      "description": "White bar on a hairline; slate links, current page charcoal with a 2px cobalt underline on the rule.",
+      "html": "<header class=\"ds-header\"><a class=\"ds-brand\" href=\"#\">Stock research <span>for fund investors</span></a><nav><a href=\"#\" aria-current=\"page\">Explore</a><a href=\"#\">Shortlist <span class=\"ds-count\">2</span></a></nav></header>",
+      "css": ".ds-header { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; padding: 0 1.5rem; min-height: 4rem; background: #fff; border-bottom: 1px solid #e3e5e9; font-family: 'Schibsted Grotesk', system-ui, sans-serif; } .ds-brand { color: #16181b; text-decoration: none; font-weight: 800; font-size: 1.15rem; letter-spacing: -0.03em; } .ds-brand span { font-weight: 500; font-size: 0.92rem; letter-spacing: 0; color: #646a73; } .ds-header nav { display: flex; gap: 1.5rem; } .ds-header nav a { position: relative; display: inline-flex; align-items: center; gap: 0.45rem; min-height: 4rem; color: #4b5058; font-weight: 600; text-decoration: none; transition: color 140ms cubic-bezier(0.22,1,0.36,1); } .ds-header nav a::after { content: ''; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: transparent; } .ds-header nav a:hover { color: #16181b; } .ds-header nav a:hover::after { background: #cdd1d7; } .ds-header nav a[aria-current='page'] { color: #16181b; } .ds-header nav a[aria-current='page']::after { background: #1f44d4; } .ds-header nav a:focus-visible { outline: 2px solid #1f44d4; outline-offset: 3px; border-radius: 4px; } .ds-count { display: inline-flex; align-items: center; justify-content: center; min-width: 1.4rem; height: 1.4rem; padding: 0 0.35rem; border-radius: 999px; background: #f6f7f9; color: #16181b; font-size: 0.8rem; font-weight: 700; font-variant-numeric: tabular-nums; }"
+    },
+    {
+      "name": "Sector Pill",
+      "kind": "chip",
+      "refersTo": "sector-pill",
+      "description": "Clickable capsule with a muted count; current sector takes cobalt wash.",
+      "html": "<div class=\"ds-pills\"><a class=\"ds-pill\" href=\"#\" aria-current=\"page\">Financials <span>2</span></a><a class=\"ds-pill\" href=\"#\">Consumer staples <span>2</span></a></div>",
+      "css": ".ds-pills { display: flex; flex-wrap: wrap; gap: 0.5rem; font-family: 'Schibsted Grotesk', system-ui, sans-serif; } .ds-pill { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 44px; padding: 0 0.95rem; border: 1px solid #cdd1d7; border-radius: 999px; background: #fff; color: #16181b; text-decoration: none; font-weight: 600; white-space: nowrap; transition: color 140ms cubic-bezier(0.22,1,0.36,1), background-color 140ms cubic-bezier(0.22,1,0.36,1), border-color 140ms cubic-bezier(0.22,1,0.36,1); } .ds-pill span { color: #646a73; font-weight: 500; font-size: 0.9rem; font-variant-numeric: tabular-nums; } .ds-pill:hover { border-color: #16181b; background: #f6f7f9; } .ds-pill:active { background: #eef1fc; } .ds-pill[aria-current='page'] { border-color: #1f44d4; background: #eef1fc; color: #1a37a8; } .ds-pill[aria-current='page'] span { color: #1a37a8; } .ds-pill:focus-visible { outline: 2px solid #1f44d4; outline-offset: 3px; }"
+    },
+    {
+      "name": "Company Card",
+      "kind": "card",
+      "refersTo": "company-card",
+      "description": "Boxed because clickable: name and plain ticker, one-liner, a link stretched over the whole card.",
+      "html": "<article class=\"ds-card\"><div class=\"ds-card-head\"><h3>Costco Wholesale</h3><span class=\"ds-ticker\">COST</span></div><p>Membership warehouse club selling a limited range of goods in bulk.</p><a class=\"ds-card-link\" href=\"#\">Read the brief</a></article>",
+      "css": ".ds-card { position: relative; display: flex; flex-direction: column; max-width: 22rem; padding: 1rem 1.1rem; background: #fff; border: 1px solid #cdd1d7; border-radius: 8px; color: #16181b; font-family: 'Schibsted Grotesk', system-ui, sans-serif; font-size: 0.98rem; line-height: 1.6; transition: border-color 140ms cubic-bezier(0.22,1,0.36,1), box-shadow 180ms cubic-bezier(0.22,1,0.36,1), transform 120ms cubic-bezier(0.22,1,0.36,1), background-color 140ms cubic-bezier(0.22,1,0.36,1); } .ds-card-head { display: flex; align-items: baseline; justify-content: space-between; gap: 0.75rem; margin-bottom: 0.4rem; } .ds-card h3 { margin: 0; font-size: 1.12rem; font-weight: 700; letter-spacing: -0.015em; line-height: 1.15; } .ds-card p { margin: 0 0 0.75rem; } .ds-ticker { color: #646a73; font-size: 0.8rem; font-weight: 600; letter-spacing: 0.08em; white-space: nowrap; } .ds-card-link { margin-top: auto; font-weight: 600; font-size: 0.95rem; color: #1f44d4; text-decoration: none; } .ds-card-link::after { content: ''; position: absolute; inset: 0; border-radius: 8px; } .ds-card:hover { border-color: #16181b; box-shadow: 0 6px 18px -12px rgb(22 24 27 / 0.35); transform: translateY(-2px); } .ds-card:hover .ds-card-link { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.2em; } .ds-card:has(.ds-card-link:focus-visible) { outline: 2px solid #1f44d4; outline-offset: 2px; } .ds-card-link:focus-visible { outline: none; } .ds-card:active { background: #f6f7f9; transform: translateY(0); }"
+    },
+    {
+      "name": "Source Citation",
+      "kind": "custom",
+      "refersTo": "source-citation",
+      "description": "Small muted citation sitting directly under the claim it supports; never boxed.",
+      "html": "<div class=\"ds-claim\"><p>A claim from the brief, in one sentence.</p><p class=\"ds-source\"><span class=\"ds-source-label\">Source:</span> <a href=\"#\">Company Form 10-K</a> <span>· filing date</span></p></div>",
+      "css": ".ds-claim { font-family: 'Schibsted Grotesk', system-ui, sans-serif; color: #16181b; font-size: 1.0625rem; line-height: 1.6; max-width: 62ch; } .ds-claim p { margin: 0 0 0.5rem; } .ds-source { font-size: 0.88rem; line-height: 1.5; color: #646a73; } .ds-source-label { font-weight: 600; color: #4b5058; } .ds-source a { color: #4b5058; text-decoration-color: #cdd1d7; text-underline-offset: 0.2em; transition: color 140ms cubic-bezier(0.22,1,0.36,1), text-decoration-color 140ms cubic-bezier(0.22,1,0.36,1); } .ds-source a:hover { color: #1f44d4; text-decoration-color: currentColor; } .ds-source a:focus-visible { outline: 2px solid #1f44d4; outline-offset: 3px; border-radius: 4px; }"
+    },
+    {
+      "name": "Section Head",
+      "kind": "custom",
+      "description": "A section opens on a full-width charcoal rule; items inside divide on gray hairlines.",
+      "html": "<section class=\"ds-section\"><div class=\"ds-section-head\"><h2>Every company, by sector</h2><p>Nine companies across six sectors</p></div><ul><li>Financials</li><li>Consumer staples</li></ul></section>",
+      "css": ".ds-section { font-family: 'Schibsted Grotesk', system-ui, sans-serif; color: #16181b; } .ds-section-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.25rem 1.5rem; padding-top: 1rem; margin-bottom: 1.25rem; border-top: 1px solid #16181b; } .ds-section-head h2 { margin: 0; font-size: 1.5rem; font-weight: 700; letter-spacing: -0.025em; line-height: 1.15; } .ds-section-head p { margin: 0; color: #646a73; } .ds-section ul { list-style: none; margin: 0; padding: 0; } .ds-section li { padding: 0.75rem 0; } .ds-section li + li { border-top: 1px solid #e3e5e9; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Front Page",
+    "overview": "The app reads like a crisp, modern editorial front page printed on white: themes are the headline story, companies are the clickable entries beneath them, and every claim carries its citation in small type directly underneath. Grouping comes from type weight, whitespace and hairline rules, not from panels. The only boxes on the page are things you can click, so a box is itself a promise of interaction.\n\nDensity is calm. Body copy is a generous 17px on a 62-character measure; headings are heavy and tightly tracked so the hierarchy is carried by Schibsted Grotesk alone. One cobalt accent marks links, focus and the current location; everything else is charcoal, slate and gray on white. Motion is brief and functional, and only runs when the reader has not asked for reduced motion.\n\nThe system is light only. There is no dark mode and no tinted ground: the page is white everywhere.",
+    "keyCharacteristics": [
+      "White ground, charcoal ink, gray hairline dividers; light only.",
+      "One cobalt accent, reserved for links, focus rings and active or current states.",
+      "Heavy (800), tightly tracked grotesk headings over a calm 17px body.",
+      "Boxes only on clickable things: company cards, featured picks, sector pills, search, buttons.",
+      "Sections open on a full-width charcoal rule; items inside a section are separated by gray hairlines.",
+      "Sources sit directly under the claim they support as small muted citations."
+    ],
+    "rules": [
+      { "name": "The One Accent Rule", "body": "Cobalt appears only on links, focus and active/current states. A label that is not a link is charcoal, even when it wants emphasis.", "section": "colors" },
+      { "name": "The White Only Rule", "body": "The ground is always white (`paper-white`). No dark mode, no tinted sections, no colored page bands.", "section": "colors" },
+      { "name": "The Weight Carries Hierarchy Rule", "body": "Rank is shown by weight (800 / 700 / 600 / 400), size and tracking within the one family, never by color or a second typeface.", "section": "typography" },
+      { "name": "The No Kicker Rule", "body": "Nothing sits above a heading as an eyebrow or kicker label. Descriptors such as \"Theme · Repeat revenue · 2 companies\" or the industry line follow the h1 as a muted line beneath it.", "section": "typography" },
+      { "name": "The Flat At Rest Rule", "body": "Surfaces are flat and white at rest; shadow appears only as hover feedback on something clickable.", "section": "elevation" },
+      { "name": "The Two Rules Rule", "body": "A section opens on a full-width 1px charcoal rule. Items within it are divided by 1px hairline gray. Those two weights are the entire grouping vocabulary.", "section": "elevation" },
+      { "name": "The Box Means Click Rule", "body": "A bordered box is reserved for things the reader can click: company cards, featured picks, sector pills, the search field and buttons. Tickers, labels, metadata and citations are never boxed. The one exception is functional status (the caution-tinted storage notice and \"unavailable\" state).", "section": "shapes" }
+    ],
+    "dos": [
+      "**Do** keep the ground white (`paper-white`) on every screen; there is no dark mode.",
+      "**Do** set text in charcoal, secondary prose in slate, and metadata in muted gray.",
+      "**Do** use cobalt only for links, the 2px focus outline, and active/current states.",
+      "**Do** open each section with a 1px charcoal rule and divide items inside it with 1px hairline gray.",
+      "**Do** box only things that are clickable (company cards, featured picks, sector pills, search, buttons), at 1px rule gray and 8px radius, and make the whole box the hit area.",
+      "**Do** place each source directly under the claim it supports, as a 0.88rem muted citation.",
+      "**Do** keep transitions between 120ms and 180ms with the `cubic-bezier(0.22, 1, 0.36, 1)` ease-out, declared only inside `prefers-reduced-motion: no-preference`.",
+      "**Do** give every tappable link and control a 44px minimum height."
+    ],
+    "donts": [
+      "**Don't** add a dark mode, tinted page sections or a second accent color.",
+      "**Don't** color a non-link label cobalt; labels are charcoal.",
+      "**Don't** put a border, fill or pill around a ticker; tickers are plain letterspaced muted text.",
+      "**Don't** box content that isn't clickable (stats, claims, sources, metadata); group it with rules and space.",
+      "**Don't** put eyebrow or kicker labels above headings.",
+      "**Don't** add research checklists, progress tracking or save-a-question prompts.",
+      "**Don't** cast shadows at rest or animate anything when reduced motion is requested."
+    ]
+  }
+}

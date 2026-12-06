@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useRef, useState } from "react";
-import { shortlistStore, useShortlist } from "@/lib/useShortlist";
+import { useShortlist, useShortlistStore } from "@/lib/useShortlist";
 
 /**
  * "Save to shortlist" is idempotent: once saved, the same button reads
@@ -10,6 +10,7 @@ import { shortlistStore, useShortlist } from "@/lib/useShortlist";
  * separate, explicit action.
  */
 export function SaveControls({ ticker, name }: { ticker: string; name: string }) {
+  const shortlistStore = useShortlistStore();
   const { ready, items } = useShortlist();
   const saved = items.some((item) => item.ticker === ticker);
   const saveRef = useRef<HTMLButtonElement>(null);
@@ -32,7 +33,7 @@ export function SaveControls({ ticker, name }: { ticker: string; name: string })
       <button
         ref={saveRef}
         type="button"
-        className={saved ? "button button--saved" : "button"}
+        className={saved ? "button button--saved" : "button button--quiet"}
         onClick={save}
         disabled={!ready}
         aria-describedby={saved ? `saved-help-${ticker}` : undefined}
@@ -48,7 +49,7 @@ export function SaveControls({ ticker, name }: { ticker: string; name: string })
       {saved && (
         <>
           <Link href="/shortlist" className="button button--quiet" id={`saved-help-${ticker}`}>
-            Add notes on your Shortlist
+            View shortlist
           </Link>
           <button type="button" className="button button--quiet button--danger" onClick={remove}>
             Remove<span className="visually-hidden"> {name} from shortlist</span>

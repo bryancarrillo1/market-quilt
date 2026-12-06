@@ -1,4 +1,4 @@
-import { expect, test, type Page } from "@playwright/test";
+import { expect, test, type Page } from "./fixtures";
 
 const STORAGE_KEY = "stock-research:shortlist:v1";
 
@@ -9,30 +9,29 @@ async function storedItems(page: Page) {
   }, STORAGE_KEY);
 }
 
-test("Explore → Costco brief → save → notes survive an immediate reload → reopen → remove", async ({ page }) => {
+test("Explore → Costco brief → optional save → existing notes stay editable → reopen → remove", async ({ page }) => {
   // Fresh browser context: localStorage starts empty.
 
-  // 1. Explore: browse without a ticker.
+  // 1. Explore: browse without a ticker. Sector buttons come first, with counts.
   await page.goto("/");
-  await expect(page.getByRole("heading", { level: 1 })).toContainText("Find a company");
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("Find a business");
   const cards = page.getByTestId("company-card");
-  await expect(cards).toHaveCount(6);
-  for (const name of ["Technology", "Retail", "Payments"]) {
-    const section = page.getByRole("region", { name });
-    await expect(section).toBeVisible();
-    await expect(section.locator(".category__description")).not.toBeEmpty();
+  await expect(cards).toHaveCount(9);
+  const sectorNav = page.getByRole("navigation", { name: "Browse by sector" });
+  for (const [name, count] of [["Consumer staples", 2], ["Financials", 2], ["Technology", 2]] as const) {
+    await expect(sectorNav.getByRole("link", { name: new RegExp(`^${name}\\s*, ${count} companies$`) })).toBeVisible();
   }
-  // All six briefs are complete: none is labelled as in progress.
-  await expect(page.getByTestId("company-card").filter({ hasText: "Brief in progress" })).toHaveCount(0);
+  // Every brief is complete: none is labelled as in progress.
+  await expect(cards.filter({ hasText: "Brief in progress" })).toHaveCount(0);
 
-  // 2. Search is case-insensitive; zero results offer a reset.
+  // 2. Search is global and case-insensitive; zero results offer a reset.
   const search = page.getByLabel("Search by company name or ticker");
   await search.fill("COSTCO");
   await expect(cards).toHaveCount(1);
   await search.fill("zzz");
   await expect(page.getByTestId("no-results")).toBeVisible();
-  await page.getByTestId("no-results").getByRole("button", { name: "Clear search and filters" }).click();
-  await expect(cards).toHaveCount(6);
+  await page.getByTestId("no-results").getByRole("button", { name: "Clear search" }).click();
+  await expect(cards).toHaveCount(9);
   await expect(search).toBeFocused();
   await expect(search).toHaveValue("");
 
@@ -74,27 +73,35 @@ test("Explore → Costco brief → save → notes survive an immediate reload �
   await expect(page).toHaveURL(/\/shortlist$/);
   await expect(page.getByTestId("shortlist-item")).toHaveCount(1);
 
-  // 6. Write both notes and reload immediately: no wait, no blur.
-  const why = page.getByLabel("Why am I interested?");
-  const check = page.getByLabel("What do I still need to check?");
-  await why.fill("I shop there and the membership fee model is unusual.");
-  await check.fill("Traffic vs. average ticket in the next quarterly report.");
-  await page.reload();
-  await expect(page.getByLabel("Why am I interested?")).toHaveValue(
-    "I shop there and the membership fee model is unusual.",
-  );
-  await expect(page.getByLabel("What do I still need to check?")).toHaveValue(
-    "Traffic vs. average ticket in the next quarterly report.",
-  );
-  await expect(page.getByTestId("shortlist-item")).toHaveCount(1);
-  await expect(page.getByText("Check what you already own")).toHaveCount(0);
+  // 6. No prompts to write notes: a fresh save has no note fields at all.
+  await expect(page.locator("textarea")).toHaveCount(0);
+  await expect(page.getByText("Why am I interested?")).toHaveCount(0);
 
-  // 7. Reopen the brief from the Shortlist.
+  // 7. A note saved before this pass stays readable and editable, and an edit survives an immediate reload.
+  await page.evaluate((key) => {
+    const data = JSON.parse(window.localStorage.getItem(key)!);
+    data.items[0].why = "I shop there and the membership fee model is unusual.";
+    window.localStorage.setItem(key, JSON.stringify(data));
+  }, STORAGE_KEY);
+  await page.reload();
+  const note = page.getByTestId("note-why");
+  await expect(note).toContainText("Why I was interested");
+  await expect(note).toContainText("I shop there and the membership fee model is unusual.");
+  await expect(page.getByTestId("note-check")).toHaveCount(0);
+  await note.getByRole("button", { name: /^Edit/ }).click();
+  const editor = page.getByLabel("Why I was interested");
+  await expect(editor).toBeFocused();
+  await editor.fill("Membership fees, edited.");
+  await page.reload();
+  await expect(page.getByTestId("note-why")).toContainText("Membership fees, edited.");
+  await expect(page.getByTestId("shortlist-item")).toHaveCount(1);
+
+  // 8. Reopen the brief from the Shortlist.
   await page.getByRole("link", { name: /Open the brief for Costco/ }).click();
   await expect(page).toHaveURL(/\/company\/COST$/);
   await expect(page.getByRole("button", { name: /On your shortlist/ })).toBeVisible();
 
-  // 8. Remove Costco: the brief offers Save again and the Shortlist is empty, even after reload.
+  // 9. Remove Costco: the brief offers Save again and the Shortlist is empty, even after reload.
   await page.getByRole("button", { name: /Remove Costco/ }).click();
   await expect(page.getByRole("button", { name: "Save to shortlist" })).toBeVisible();
   await page.getByRole("navigation", { name: "Main" }).getByRole("link", { name: /Shortlist/ }).click();
@@ -103,13 +110,13 @@ test("Explore → Costco brief → save → notes survive an immediate reload �
   await expect(page.getByTestId("shortlist-empty")).toBeVisible();
   expect(await storedItems(page)).toEqual([]);
   await page.getByRole("link", { name: "Browse companies on Explore" }).click();
-  await expect(page.getByTestId("company-card")).toHaveCount(6);
+  await expect(page.getByTestId("company-card")).toHaveCount(9);
 
-  // 9. Direct URLs: lowercase ticker redirects; an unsupported ticker offers a way back.
+  // 10. Direct URLs: lowercase ticker redirects; an unsupported ticker offers a way back.
   await page.goto("/company/cost");
   await expect(page).toHaveURL(/\/company\/COST$/);
   await page.goto("/company/XYZ");
   await expect(page.getByRole("heading", { level: 1 })).toContainText("don’t have a brief");
   await page.getByRole("main").getByRole("link", { name: "Back to Explore" }).click();
-  await expect(page.getByTestId("company-card")).toHaveCount(6);
+  await expect(page.getByTestId("company-card")).toHaveCount(9);
 });

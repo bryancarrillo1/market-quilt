@@ -1,6 +1,6 @@
 "use client";
 
-import { shortlistStore, useShortlist } from "@/lib/useShortlist";
+import { useShortlist, useShortlistStore } from "@/lib/useShortlist";
 
 const MESSAGES = {
   "invalid-data":
@@ -10,6 +10,7 @@ const MESSAGES = {
 } as const;
 
 export function StorageNotice() {
+  const shortlistStore = useShortlistStore();
   const { issue } = useShortlist();
   if (!issue) return null;
 

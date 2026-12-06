@@ -1,6 +1,8 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { categories, companies, isBriefReady } from "@/data/companies";
+import { companies, isBriefReady } from "@/data/companies";
+import { sectors } from "@/data/sectors";
+import { themes } from "@/data/themes";
 import type { Company, Source } from "@/data/types";
 
 const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/;
@@ -22,12 +24,23 @@ function sourcesOf(company: Company): Source[] {
     ...(update.status === "verified" ? (update.additionalSources ?? []) : []),
     risk.status === "verified" ? risk.source : null,
     nextQuestion.status === "verified" ? nextQuestion.startHere : null,
+    company.hook?.source ?? null,
+    ...company.themes.map((m) => m.source),
   ].filter((s): s is Source => s !== null);
 }
 
 /** All reader-facing text on a brief, for the neutrality check. */
 function briefText(company: Company): string {
-  return JSON.stringify([company.oneLiner, company.howItMakesMoney, company.metric, company.update, company.risk, company.nextQuestion]);
+  return JSON.stringify([
+    company.oneLiner,
+    company.hook?.text,
+    company.themes.map((m) => m.reason),
+    company.howItMakesMoney,
+    company.metric,
+    company.update,
+    company.risk,
+    company.nextQuestion,
+  ]);
 }
 
 const verificationLog = readFileSync("docs/source-verification.md", "utf8");
@@ -39,15 +52,49 @@ function expectValidSource(source: Source, label: string) {
   expectValidDate(source.publishedDate, `${label} publishedDate`);
 }
 
+const BANNED_PHRASES = [
+  "buy now",
+  "strong buy",
+  "sell now",
+  "undervalued",
+  "overvalued",
+  "price target",
+  "you should buy",
+  "must-own",
+  "top pick",
+  "best stock",
+  "bargain",
+  "outperform",
+  "beat the market",
+];
+
 describe("editorial data", () => {
-  it("has the six starter companies", () => {
-    expect(companies.map((c) => c.ticker).sort()).toEqual(["AAPL", "COST", "MA", "MSFT", "V", "WMT"]);
+  it("has the nine Phase 2 milestone companies", () => {
+    expect(companies.map((c) => c.ticker).sort()).toEqual(["AAPL", "ADP", "COST", "ISRG", "MA", "MCD", "MSFT", "V", "WMT"]);
   });
 
-  it("gives every category a plain-language description", () => {
-    for (const category of categories) {
-      expect(category.description.trim().length, category.id).toBeGreaterThan(20);
+  it("gives every sector a plain-language description and unique id", () => {
+    for (const sector of sectors) {
+      expect(sector.description.trim().length, sector.id).toBeGreaterThan(20);
     }
+    expect(new Set(sectors.map((s) => s.id)).size).toBe(sectors.length);
+  });
+
+  it("gives every theme a question, a description and an inclusion rule, without recommendation language", () => {
+    for (const theme of themes) {
+      expect(theme.label.trim(), theme.id).not.toBe("");
+      expect(theme.mechanismLabel.trim(), theme.id).not.toBe("");
+      // The example restates a fact from a member's brief, so it must name a company in the theme.
+      const member = companies.find((c) => c.ticker === theme.example.ticker);
+      expect(member?.themes.some((m) => m.theme === theme.id), `${theme.id} example ticker`).toBe(true);
+      expect(theme.example.text.trim(), theme.id).toMatch(/\.$/);
+      expect(verificationLog, `${theme.id} example logged`).toContain(theme.example.text);
+      expect(theme.question.trim(), theme.id).toMatch(/\?$/);
+      expect(theme.description.trim().length, theme.id).toBeGreaterThan(40);
+      expect(theme.criterion.trim().length, theme.id).toBeGreaterThan(40);
+    }
+    const copy = JSON.stringify([themes, sectors]).toLowerCase();
+    for (const phrase of BANNED_PHRASES) expect(copy, phrase).not.toContain(phrase);
   });
 
   it("gives every company a unique 10-digit SEC CIK", () => {
@@ -57,11 +104,43 @@ describe("editorial data", () => {
     expect(new Set(companies.map((c) => c.cik)).size).toBe(companies.length);
   });
 
-  it("gives every company a card description and a known category", () => {
-    const ids = new Set(categories.map((c) => c.id));
+  it("gives every company a card description, a known sector and an industry", () => {
+    const ids = new Set(sectors.map((s) => s.id));
     for (const company of companies) {
       expect(company.oneLiner.trim(), company.ticker).not.toBe("");
-      expect(ids.has(company.category), company.ticker).toBe(true);
+      expect(ids.has(company.sector), company.ticker).toBe(true);
+      expect(company.industry.trim(), company.ticker).not.toBe("");
+    }
+  });
+
+  it("gives every theme membership a known theme, a short reason and a valid source", () => {
+    const ids = new Set(themes.map((t) => t.id));
+    for (const company of companies) {
+      const seen = new Set<string>();
+      for (const membership of company.themes) {
+        const label = `${company.ticker} ${membership.theme}`;
+        expect(ids.has(membership.theme), label).toBe(true);
+        expect(seen.has(membership.theme), `${label} listed twice`).toBe(false);
+        expect(membership.mechanism.trim().length, `${label} mechanism`).toBeGreaterThan(3);
+        expect(membership.mechanism.length, `${label} mechanism is a short label`).toBeLessThanOrEqual(40);
+        seen.add(membership.theme);
+        expect(membership.reason.trim(), label).toMatch(/\.$/);
+        expect(membership.reason.length, `${label} reason length`).toBeLessThanOrEqual(240);
+        expectValidSource(membership.source, `${label} source`);
+      }
+    }
+  });
+
+  it("keeps each card hook distinct from the one-liner, with a valid source", () => {
+    for (const company of companies) {
+      if (!company.hook) continue;
+      const hook = company.hook.text.trim();
+      expect(hook, company.ticker).toMatch(/\.$/);
+      expect(hook.length, `${company.ticker} hook length`).toBeLessThanOrEqual(200);
+      expect(hook.toLowerCase(), `${company.ticker} hook repeats the one-liner`).not.toContain(
+        company.oneLiner.trim().toLowerCase().replace(/\.$/, ""),
+      );
+      expectValidSource(company.hook.source, `${company.ticker} hook source`);
     }
   });
 
@@ -120,7 +199,7 @@ describe("editorial data", () => {
     });
   }
 
-  it("has all six briefs complete and verified (Phase 1 release rule)", () => {
+  it("has every brief complete and verified (release rule)", () => {
     const notReady = companies.filter((c) => !isBriefReady(c)).map((c) => c.ticker);
     expect(notReady, "briefs that are not ready").toEqual([]);
   });
@@ -148,7 +227,7 @@ describe("editorial data", () => {
 
       it("avoids recommendation language", () => {
         const text = briefText(company).toLowerCase();
-        for (const phrase of ["buy now", "strong buy", "sell now", "undervalued", "overvalued", "price target", "you should buy", "must-own"]) {
+        for (const phrase of BANNED_PHRASES) {
           expect(text, phrase).not.toContain(phrase);
         }
       });

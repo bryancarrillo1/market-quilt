@@ -22,9 +22,33 @@ export const microsoft: Company = {
   ticker: "MSFT",
   name: "Microsoft",
   cik: "0000789019",
-  category: "technology",
+  sector: "technology",
+  industry: "Software and cloud",
   oneLiner:
     "Rents out computing power and AI infrastructure through its Azure cloud, and sells software such as Microsoft 365 and Windows.",
+  hook: {
+    text: "Microsoft's spending on property and equipment roughly doubled from a year earlier, to $39.4 billion in its latest quarter.",
+    source: { ...microsoft10Q, location: "Cash Flows Statements (Additions to property and equipment)" },
+  },
+  themes: [
+    {
+      theme: "behind-other-businesses",
+      mechanism: "Paid by organisations using its cloud",
+      reason:
+        "Microsoft Cloud, which Microsoft counts as commercial revenue (Azure, Microsoft 365 for organisations and industry software such as Dynamics 365), was $63.9 billion, 69% of its latest quarterly revenue.",
+      source: {
+        ...microsoft10Q,
+        location: "Part I, Item 2. MD&A (Overview: Microsoft Cloud revenue; Metrics: commercial portion of revenue)",
+      },
+    },
+    {
+      theme: "repeat-revenue",
+      mechanism: "Subscriptions and contracts",
+      reason:
+        "Organisations and households pay for Microsoft 365 by subscription, and business customers have $677 billion of contracted revenue still to recognize, about 30% of it within 12 months.",
+      source: { ...microsoft10Q, location: "Note 16. Segment Information (product descriptions); Note 11. Unearned Revenue" },
+    },
+  ],
   lastReviewed: "2026-11-30",
   howItMakesMoney: {
     status: "verified",
