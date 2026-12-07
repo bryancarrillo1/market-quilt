@@ -20,6 +20,18 @@ describe("logoUrl", () => {
   it("returns null without a key", () => {
     expect(logoUrl("COST", 24, null)).toBeNull();
   });
+
+  it("leaves tickers without an override untouched", () => {
+    expect(new URL(logoUrl("COST", 48, "pk_test")!).searchParams.has("trimpad")).toBe(false);
+  });
+
+  it("trims Netflix's baked-in whitespace, scaled to each tile size", () => {
+    const trimpad = (px: number) => new URL(logoUrl("NFLX", px, "pk_test")!).searchParams.get("trimpad");
+    expect(trimpad(24)).toBe("2");
+    expect(trimpad(32)).toBe("3");
+    expect(trimpad(48)).toBe("4");
+    expect(logoUrl("NFLX", 24, null)).toBeNull();
+  });
 });
 
 describe("logoInitial", () => {

@@ -12,12 +12,27 @@ export function logoToken(): string | null {
 }
 
 /**
+ * Per-ticker fixes for logos the default ticker lookup gets wrong. Every logo
+ * goes through `logoUrl`, so an entry here applies on every page.
+ *
+ * `trim`: the CDN image has whitespace baked in. Ask Logo.dev to trim it and
+ * pad evenly instead (`trimpad`), as a fraction of the tile size.
+ */
+export type LogoOverride = { trim: number };
+
+export const LOGO_OVERRIDES: Readonly<Record<string, LogoOverride>> = {
+  // The ticker image is a small N inside a wide transparent margin.
+  NFLX: { trim: 1 / 12 },
+};
+
+/**
  * Logo.dev image URL for a U.S. ticker, or null without a key. `fallback=404`
  * makes an unknown logo fail, so we show our own initial instead of Logo.dev's
  * generated monogram.
  */
 export function logoUrl(ticker: string, px: number, token: string | null = logoToken()): string | null {
   if (!token) return null;
+  const override = LOGO_OVERRIDES[ticker.toUpperCase()];
   const params = new URLSearchParams({
     token,
     size: String(px),
@@ -25,6 +40,7 @@ export function logoUrl(ticker: string, px: number, token: string | null = logoT
     format: "webp",
     fallback: "404",
   });
+  if (override) params.set("trimpad", String(Math.round(px * override.trim)));
   return `https://img.logo.dev/ticker/${encodeURIComponent(ticker)}?${params}`;
 }
 
